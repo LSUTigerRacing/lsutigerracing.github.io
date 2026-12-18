@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { revealUp } from '../helpers/revealUp';
 import { ScrollTrigger } from 'gsap/all';
 
 import Landing from "../assets/images/Sponsor/Landing.png";
@@ -29,12 +30,7 @@ const Sponsor = () => {
             duration: 0.4,
             delay: 0.2
         })
-        gsap.from("#landing-img", {
-            clipPath: "inset(100% 0 0 0)",
-			ease: "power2.out",
-            duration: 0.45,
-            delay: 0.35
-        })
+        revealUp("#landing-img", 0.35)
 	})
 
     return (
