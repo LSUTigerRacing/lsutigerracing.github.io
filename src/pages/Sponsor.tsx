@@ -9,7 +9,6 @@ import WhyPartner from "../assets/images/Sponsor/WhyPartner.png";
 // import SponsorshipPacket from "../assets/documents/Sponsorship-Packet-25-26.pdf"
 import SponsorshipPacket from "../assets/documents/LSU_FSAE_Sponsorship_Packet_2027.pdf"
 
-import { ICImages } from "../assets/images/Cars/"
 import { SponsorIcons } from '../assets/images/Sponsor/Icons';
 
 gsap.registerPlugin(useGSAP);
@@ -115,40 +114,14 @@ const Sponsor = () => {
         </section>
 
         <section className="sponsor-tier-section">
-            <h2 className='mb-5'>Sponsorship Tiers</h2>
+            <h2 className="mb-3">Sponsorship Tiers</h2>
+            <p className="sponsor-tier-intro">
+                Every tier includes everything in the tiers before it. We also welcome <strong>in-kind donations</strong> like CNC machining, laser cutting, carbon fiber or software licenses, valued at fair market price toward the matching tier.
+            </p>
             <div className="sponsor-tier-section-container">
-                <Tier
-                    image={ICImages.y2022}
-                    title="Platinum Tier"
-                    description="Logo on T-Shirt 
-                    Resume Booklet
-                    16 x 8 inch Logo on Car"
-                    extra="+ everything in Gold"
-                />
-                <Tier
-                    image={ICImages.y2021}
-                    title="Gold Tier"
-                    description="Polo Shirt
-                    Social Media Post
-                    10 x 6 inch Logo on Car"
-                    extra="+ everything in Silver"
-                />
-                <Tier
-                    image={ICImages.y2016}
-                    title="Silver Tier"
-                    description="Framed Photo
-                    Logo on Website
-                    Attendance to Drive Days
-                    6 x 4 inch Logo on Car"
-                    extra="+ everything in Bronze"
-                />
-                <Tier
-                    image={ICImages.y2013}
-                    title="Bronze Tier"
-                    description="Machine Shop Tour
-                    T-Shirt"
-                    extra=""
-                />
+                {TIERS.map((tier, i) => (
+                    <Tier key={tier.name} tier={tier} previous={TIERS[i - 1]?.name} />
+                ))}
             </div>
         </section>
         
@@ -156,84 +129,21 @@ const Sponsor = () => {
             <h2>Interested?</h2>
         </section> */}
 
-        <div className='purple-line mt-24'/>
-        <section className='w-[90%] m-auto py-8'>
+        <section className="sponsor-list">
             <h2>Our Sponsors</h2>
-            <section className='mt-10'>
-                <h3>Platinum</h3>
-                <div className='flex gap-16 flex-wrap'>
-                    <SponsorIcon
-                        image={SponsorIcons.BASF}
-                        to="https://www.basf.com/"
-                    />
+            <p className="sponsor-tier-intro">The partners powering our 2026–27 season.</p>
+            {SPONSORS.map(({ tier, logos }) => (
+                <div key={tier} className={`sponsor-list-row tier-${tier.toLowerCase()}`}>
+                    <h4 className="sponsor-list-label">{tier}</h4>
+                    <div className="sponsor-list-grid">
+                        {logos.map(({ name, image, to }) => (
+                            <a key={name} href={to} target="_blank" rel="noopener noreferrer" className="sponsor-list-tile">
+                                <img src={image} alt={name} loading="lazy" />
+                            </a>
+                        ))}
+                    </div>
                 </div>
-
-            </section>
-            <section className='mt-10'>
-                <h3>Gold</h3>
-                <div className='flex gap-16 flex-wrap'>
-                    <SponsorIcon
-                        image={SponsorIcons.CollisionSolutions}
-                        to="https://www.collision-solutions.com"
-                    />
-                    <SponsorIcon
-                        image={SponsorIcons.Ecotron}
-                        to="https://ecotron.ai"
-                    />
-                    <SponsorIcon
-                        image={SponsorIcons.Kenesto}
-                        to="https://www.kenesto.com"
-                    />
-                    <SponsorIcon
-                        image={SponsorIcons.Solidworks}
-                        to="https://www.solidworks.com"
-                    />
-                    <SponsorIcon
-                        image={SponsorIcons.Wurth}
-                        to="https://wurthtool.com"
-                    />
-                    
-                </div>
-            </section>
-
-            <section className='mt-10'>
-                <h3>Silver</h3>
-                <div className='flex flex-wrap gap-16'>
-
-                    <SponsorIcon
-                        image={SponsorIcons.Automotive360}
-                        to="https://www.360autobr.com"
-                    />
-                    <SponsorIcon
-                        image={SponsorIcons.Acuity}
-                        to="https://acuityinstruments.com"
-                    />
-                    <SponsorIcon
-                        image={SponsorIcons.CompositeEnvisions}
-                        to="https://www.compositeenvisions.com"
-                    />
-                    <SponsorIcon
-                        image={SponsorIcons.Exxon}
-                        to="https://corporate.exxonmobil.com"
-                    />
-                </div>
-            </section>
-
-            <section className='mt-10'>
-                <h3>Bronze</h3>
-                <div className='flex flex-wrap gap-16'>
-                    <SponsorIcon
-                        image={SponsorIcons.EssexParts}
-                        to="https://www.essexparts.com"
-                    />
-                </div>
-                <div className='flex gap-16 flex-wrap '>
-                    <SponsorIcon
-                        image={SponsorIcons.FoxPestControl}
-                        to="https://fox-pest.com/locations/louisiana/baton-rouge/"
-                    />
-                </div>
-            </section>
+            ))}
         </section>
     </div>
   );
@@ -241,42 +151,62 @@ const Sponsor = () => {
 
 export default Sponsor;
 
-const Tier = ( props: { image: any; title: any; description: any; extra: any; } ) => {
-    const {
-        image,
-        title,
-        description,
-        extra
-    } = props;
-    return (
-        <div className="sponsor-tier-component">
-            <img
-                src={image}
-                alt={title}
-                className="w-fit h-[30vh] object-cover mb-[2%]"
-            />
-            <h3 className="ml-[3%] mb-[2%]">{title}</h3>
-            <p className="ml-[3%] mb-[2%] whitespace-pre-line">{description}</p>
-            <h4 className='ml-[3%] '>{extra}</h4>
-        </div>
-    )
-}
+// From the 2026-27 sponsorship packet. Logo sizes are in inches (width x height).
+const TIERS = [
+    { name: "Bronze", price: "$100 – $999", logo: null, perks: ["Machine shop tour", "T-shirt"] },
+    { name: "Silver", price: "$1,000 – $1,999", logo: [6, 4], perks: ["Framed photo", "Logo on website", "Drive day attendance"] },
+    { name: "Gold", price: "$2,000 – $4,999", logo: [10, 6], perks: ["Resume booklet", "Social media post", "Polo shirt"] },
+    { name: "Platinum", price: "$5,000+", logo: [16, 8], perks: ["Logo on team T-shirt", "In-person networking reception"] },
+];
 
-const SponsorIcon = ( props: { image: any; to: any; } ) => {
-    const {
-        image,
-        to,
-    } = props;
-    return (
-        <a 
-            href={to}
-            target="_blank"
-            className="p-4"
-        >
-            <img
-                src={image}
-                className="sponsor-logo"
-            />
-        </a>
-    )
-}
+const Tier = ({ tier, previous }: { tier: typeof TIERS[number]; previous?: string }) => (
+    <div className={`sponsor-tier-component tier-${tier.name.toLowerCase()}`}>
+        <h4 className="sponsor-tier-name">{tier.name}</h4>
+        <h3 className="sponsor-tier-price">{tier.price}</h3>
+
+        <div className="sponsor-tier-car">
+            {tier.logo ? (
+                <>
+                    {/* 16in = 60% width, so every tier's logo box is drawn to the same scale */}
+                    <div
+                        className="sponsor-tier-logo-box"
+                        style={{ width: `${(tier.logo[0] / 16) * 60}%`, aspectRatio: `${tier.logo[0]} / ${tier.logo[1]}` }}
+                    >
+                        LOGO
+                    </div>
+                    <p>{tier.logo[0]}" × {tier.logo[1]}" logo on the car</p>
+                </>
+            ) : (
+                <p>No car logo at this tier</p>
+            )}
+        </div>
+
+        {previous && <p className="sponsor-tier-extra">Everything in {previous}, plus:</p>}
+        <ul>
+            {tier.perks.map(perk => <li key={perk}>{perk}</li>)}
+        </ul>
+    </div>
+)
+
+const SPONSORS = [
+    { tier: "Platinum", logos: [
+        { name: "BASF", image: SponsorIcons.BASF, to: "https://www.basf.com/" },
+    ]},
+    { tier: "Gold", logos: [
+        { name: "Collision Solutions", image: SponsorIcons.CollisionSolutions, to: "https://www.collision-solutions.com" },
+        { name: "Ecotron", image: SponsorIcons.Ecotron, to: "https://ecotron.ai" },
+        { name: "Kenesto", image: SponsorIcons.Kenesto, to: "https://www.kenesto.com" },
+        { name: "SolidWorks", image: SponsorIcons.Solidworks, to: "https://www.solidworks.com" },
+        { name: "Würth", image: SponsorIcons.Wurth, to: "https://wurthtool.com" },
+    ]},
+    { tier: "Silver", logos: [
+        { name: "360 Automotive", image: SponsorIcons.Automotive360, to: "https://www.360autobr.com" },
+        { name: "Acuity Instruments", image: SponsorIcons.Acuity, to: "https://acuityinstruments.com" },
+        { name: "Composite Envisions", image: SponsorIcons.CompositeEnvisions, to: "https://www.compositeenvisions.com" },
+        { name: "ExxonMobil", image: SponsorIcons.Exxon, to: "https://corporate.exxonmobil.com" },
+    ]},
+    { tier: "Bronze", logos: [
+        { name: "Essex Parts", image: SponsorIcons.EssexParts, to: "https://www.essexparts.com" },
+        { name: "Fox Pest Control", image: SponsorIcons.FoxPestControl, to: "https://fox-pest.com/locations/louisiana/baton-rouge/" },
+    ]},
+];
