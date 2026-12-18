@@ -294,14 +294,13 @@ html {
     height: 100%;
     object-fit: cover;  
     
-    transition: all 0.3s ease;  
+    transition: transform 0.25s ease-out;  
 
 } 
 
 
 .car-box:hover img {
-    transform: scale(1.05);
-    transition: all 0.3s ease;  
+    transform: scale(1.05);  
 } 
 .purple-line {
     width: 100%;
@@ -825,8 +824,6 @@ html {
 
     overflow: hidden;
     margin-block: 0.25rem;
-
-    transition: all 0.3s ease;
 }
 
 @media (max-width: 475px) {
@@ -841,12 +838,11 @@ html {
     height: 100%;
     object-fit: cover;
 
-    transition: all 0.3s ease;
+    transition: transform 0.25s ease-out;
 }
 
 .home-redirect-img-container:hover img {
     transform: scale(1.05);
-    transition: all 0.3s ease;
 }
 
 @media (max-width: 850px) {
@@ -1563,13 +1559,12 @@ html {
 
 .team-redirect img {
     object-fit: cover;
-    transition: all 0.3s ease;
+    transition: transform 0.25s ease-out;
 
 }
 
 .team-redirect-img-container:hover img {
     transform: scale(1.1);
-    transition: all 0.3s ease;
 }
 
 .team-redirect-container {
@@ -1654,7 +1649,7 @@ html {
 }
 
 .portrait > * {
-    transition: all 0.3s ease;
+    transition: height 0.25s ease-out;
 }
 
 .portrait-image {
@@ -1666,7 +1661,7 @@ html {
     border-radius: 36px;
 
     position: absolute;
-    transition: all 0.3s ease;
+    transition: height 0.25s ease-out;
 
     z-index: 2;
 }
@@ -1754,13 +1749,9 @@ html {
 .portrait:hover .portrait-image {
     height: calc(100% - 4rem);
     object-position: 50% 30%;
-
-    transition: all 0.3s ease;
 }
 
 .portrait:hover .portrait-lining {
     height: calc(100% - 4rem - 20px);
-
-    transition: all 0.3s ease;
 }
 

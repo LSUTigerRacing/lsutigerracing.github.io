@@ -19,21 +19,21 @@ const Sponsor = () => {
         gsap.from("#landing-title", {
             opacity:0,
             y: -20,
-            ease: "power1.out",
-            duration: 0.8
+            ease: "power2.out",
+            duration: 0.5
         })
         gsap.from("#landing-blurb", {
             opacity:0,
             y: 20,
-            ease: "power1.out",
-            duration: 0.6,
-            delay: 0.4
+            ease: "power2.out",
+            duration: 0.4,
+            delay: 0.2
         })
         gsap.from("#landing-img", {
             clipPath: "inset(100% 0 0 0)",
-			ease: "power1.out",
-            duration: 0.7,
-            delay: 0.7
+			ease: "power2.out",
+            duration: 0.45,
+            delay: 0.35
         })
 	})
 

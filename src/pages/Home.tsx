@@ -37,14 +37,14 @@ const Home = () => {
 		gsap.from(".home-landing-tagline", {
 			y: 60,
 			opacity: 0,
-			duration: 1
+			duration: 0.6
 		})
 
 		gsap.from(".home-redirect", {
 			clipPath: "inset(0 0 100% 0)",
-			duration: 1.2,
-			ease: "power1.out",
-			stagger: 0.2,
+			duration: 0.6,
+			ease: "power2.out",
+			stagger: 0.1,
 			scrollTrigger: {
 				trigger: ".home-redirect-section",
 				start: "top center",
@@ -64,9 +64,9 @@ const Home = () => {
 
 		gsap.from("#home-competition-image", {
 			clipPath: "inset(0 0 100% 0)",
-			duration: 0.8,
-			ease: "power1.out",
-			stagger: 0.3,
+			duration: 0.5,
+			ease: "power2.out",
+			stagger: 0.1,
 			scrollTrigger: {
 				trigger: ".home-competition-section",
 				start: "top center",

@@ -21,21 +21,21 @@ const LandingComponent = ( props: { name: any; blurb: any; image: any } ) => {
         gsap.from("#landing-title", {
             opacity:0,
             y: -20,
-            ease: "power1.out",
-            duration: 0.8
+            ease: "power2.out",
+            duration: 0.5
         })
         gsap.from("#landing-blurb", {
             opacity:0,
             y: 20,
-            ease: "power1.out",
-            duration: 0.8,
-            delay: 0.3
+            ease: "power2.out",
+            duration: 0.5,
+            delay: 0.15
         })
         gsap.from("#landing-img", {
             clipPath: "inset(100% 0 0 0)",
-			ease: "power1.out",
-            duration: 0.7,
-            delay: 0.7
+			ease: "power2.out",
+            duration: 0.45,
+            delay: 0.35
         })
 	})
 

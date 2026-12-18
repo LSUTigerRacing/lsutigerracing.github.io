@@ -29,15 +29,15 @@ const Team = () => {
             .from("#team-landing-text", {
                 opacity: 0,
                 y: -10,
-                duration: 0.5,
-                ease: "power1.out"
+                duration: 0.35,
+                ease: "power2.out"
             })
             .from(".team-redirect-container", {
                 opacity: 0,
                 y: 30,
-                delay: 0.1,
-                duration: 0.5,
-                ease: "power1.out",
+                delay: 0.05,
+                duration: 0.35,
+                ease: "power2.out",
             }, "-=0.2")
     }, { scope: landingRef })
 

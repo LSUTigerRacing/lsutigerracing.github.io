@@ -20,14 +20,14 @@ const CarPage = () => {
 		gsap.from("#landing-text", {
 			opacity:0,
 			y: -40,
-			ease: "power1.out",
-			duration: 0.4
+			ease: "power2.out",
+			duration: 0.3
 		})
 		gsap.from("#stats", {
 			clipPath: "inset(100% 0 0 0)",
-			ease: "power1.out",
-			duration: 0.5,
-			delay: 0.2
+			ease: "power2.out",
+			duration: 0.35,
+			delay: 0.1
 		})
 	})
 
