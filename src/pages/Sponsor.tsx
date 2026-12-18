@@ -30,7 +30,7 @@ const Sponsor = () => {
             duration: 0.4,
             delay: 0.2
         })
-        revealUp("#landing-img", 0.35)
+        return revealUp("#landing-img", 0.35)
 	})
 
     return (

@@ -61,7 +61,7 @@
     width: 40%;
     height: 100%;
 
-    overflow: hidden; /* clips the image for revealUp() */
+    position: relative; /* holds the cover from revealUp() */
 }
 
 .white-landing-img-container img {

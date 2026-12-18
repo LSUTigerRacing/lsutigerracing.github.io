@@ -32,7 +32,7 @@ const LandingComponent = ( props: { name: any; blurb: any; image: any } ) => {
             duration: 0.5,
             delay: 0.15
         })
-        revealUp("#landing-img", 0.35)
+        return revealUp("#landing-img", 0.35)
 	})
 
     return (
