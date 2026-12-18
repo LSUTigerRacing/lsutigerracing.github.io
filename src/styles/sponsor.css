@@ -114,29 +114,207 @@
     }
 }
 
-.sponsor-tier-component {
-    flex: 1;
-    background-color: white;
-    color: black;
-    padding: 1rem;
+.sponsor-tier-intro {
+    max-width: 48rem;
+    margin-bottom: 2rem;
+    opacity: 0.85;
 }
 
-.sponsor-logo {
-    max-width: 20rem;
-    max-height: 30vh;
+/* each tier sets its own metal colour; everything else reads from it */
+.tier-bronze   { --tier: #CD7F32; }
+.tier-silver   { --tier: #C0C0C0; }
+.tier-gold     { --tier: var(--standard-yellow); }
+.tier-platinum { --tier: #E5E4E2; }
 
+.sponsor-tier-section-container {
+    align-items: end; /* cards grow taller as tiers climb */
+}
+
+.sponsor-tier-component {
+    display: flex;
+    flex-direction: column;
+
+    background-color: white;
+    color: black;
+    padding: 1.25rem 1.25rem 1.5rem;
+
+    border-radius: 20px;
+    border-top: 10px solid var(--tier);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.sponsor-tier-component:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgb(0 0 0 / 0.25);
+}
+
+.sponsor-tier-component.tier-silver   { min-height: 24rem; }
+.sponsor-tier-component.tier-gold     { min-height: 25.5rem; }
+.sponsor-tier-component.tier-platinum {
+    min-height: 27rem;
+    background-color: var(--standard-yellow);
+    border-top-color: black;
+}
+
+.sponsor-tier-name {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.sponsor-tier-price {
+    font-size: 2rem;
+    margin-block: 0.25rem 0.75rem;
+}
+
+/* scale drawing of the logo spot on the car */
+.sponsor-tier-car {
+    min-height: 6.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-radius: 12px;
+    background-color: var(--tinted-white);
+}
+
+.tier-platinum .sponsor-tier-car {
+    background-color: rgb(255 255 255 / 0.55);
+}
+
+.sponsor-tier-car p {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.sponsor-tier-logo-box {
+    display: grid;
+    place-items: center;
+
+    border: 2px dashed var(--standard-purple);
+    border-radius: 6px;
+    color: var(--standard-purple);
+
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+}
+
+.sponsor-tier-extra {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin-bottom: 0.5rem;
+}
+
+.sponsor-tier-component ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sponsor-tier-component li {
+    font-family: var(--font-body);
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.sponsor-tier-component li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background-color: var(--standard-purple);
+}
+
+@media (max-width: 1024px) {
+    .sponsor-tier-component { min-height: 0 !important; }
+}
+
+/* ---- Our Sponsors ---- */
+.sponsor-list {
+    width: 90%;
+    margin: 8rem auto 6rem;
+}
+
+/* label on the left, logos on the right; reuses the tier-* colours above */
+.sponsor-list-row {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 2rem;
+    align-items: start;
+
+    padding-block: 2rem;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.sponsor-list-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 0.75rem;
+
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.sponsor-list-label::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--tier);
+}
+
+/* tiles shrink as the tier goes down */
+.sponsor-list-row          { --tile-min: 9.5rem; --tile-h: 6.5rem; }
+.tier-platinum.sponsor-list-row { --tile-min: 20rem; --tile-h: 11rem; }
+.tier-gold.sponsor-list-row     { --tile-min: 11rem; --tile-h: 8rem; }
+
+.sponsor-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
+    gap: 1rem;
+}
+
+/* see-through tiles: most logos are white, so a white tile would hide them */
+.sponsor-list-tile {
+    height: var(--tile-h);
+    display: flex; /* flex (not grid) so the img's max-height: 100% resolves */
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 1.5rem;
+
+    border-radius: 16px;
+    background-color: rgb(255 255 255 / 0.06);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    transition: transform 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.sponsor-list-tile:hover {
+    transform: translateY(-4px);
+    background-color: rgb(255 255 255 / 0.12);
+    border-color: var(--tier);
+}
+
+.sponsor-list-tile img {
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
-    
-    margin-bottom: 2%;
 }
 
 @media (max-width: 800px) {
-    .sponsor-logo {
-        max-width: 15rem;
-        max-height: 30vh;
-
-        object-fit: contain;
-        
-        margin-bottom: 2%;
+    .sponsor-list-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
+
+    .sponsor-list-row,
+    .tier-gold.sponsor-list-row { --tile-min: 9rem; --tile-h: 6rem; }
+    .tier-platinum.sponsor-list-row { --tile-min: 12rem; --tile-h: 8rem; }
 }
