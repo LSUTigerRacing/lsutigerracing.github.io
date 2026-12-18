@@ -1,7 +1,3 @@
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/all';
-
 import { Link, useLocation } from "react-router-dom";
 
 import { useState, useEffect, useRef } from "react";
@@ -10,9 +6,6 @@ import Logo from "../assets/images/General/navmenu-logo.png";
 // import Logo from "../assets/images/General/tigerracing-logo-purple.png";
 // import Logo from "../assets/images/General/file.svg";
 
-
-gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(ScrollTrigger);
 
 export const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -54,27 +47,8 @@ export const Navbar = () => {
 
     function toggleMenu() {
         setMenuOpen(!menuOpen);
-        console.log("Menu toggled:", !menuOpen);
     }
 
-    useGSAP(() => {
-        gsap.from("#navmenu", {
-            clipPath: "inset(0 0 100% 0)",
-			duration: 1.2,
-			ease: "power1.out",
-            onUpdate: () => {
-                setMenuOpen(true);
-            }
-        })
-        gsap.to("#navmenu", {
-            clipPath: "inset(0 0 0 0)",
-			duration: 1.2,
-			ease: "power1.out",
-            onUpdate: () => {
-                setMenuOpen(false);
-            }
-        })
-    });
 
     return (
         <>

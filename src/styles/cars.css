@@ -49,12 +49,11 @@
     height: 100%;
     object-fit: cover;  
     
-    transition: all 0.3s ease;  
+    transition: transform 0.25s ease-out;  
 
 } 
 
 
 .car-box:hover img {
-    transform: scale(1.05);
-    transition: all 0.3s ease;  
+    transform: scale(1.05);  
 } 

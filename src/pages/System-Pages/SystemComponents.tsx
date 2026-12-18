@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { revealUp } from '../../helpers/revealUp';
 import { ScrollTrigger } from 'gsap/all';
 
 import DownArrow from "../../assets/images/General/down-arrow.png"
@@ -21,22 +22,17 @@ const LandingComponent = ( props: { name: any; blurb: any; image: any } ) => {
         gsap.from("#landing-title", {
             opacity:0,
             y: -20,
-            ease: "power1.out",
-            duration: 0.8
+            ease: "power2.out",
+            duration: 0.5
         })
         gsap.from("#landing-blurb", {
             opacity:0,
             y: 20,
-            ease: "power1.out",
-            duration: 0.8,
-            delay: 0.3
+            ease: "power2.out",
+            duration: 0.5,
+            delay: 0.15
         })
-        gsap.from("#landing-img", {
-            clipPath: "inset(100% 0 0 0)",
-			ease: "power1.out",
-            duration: 0.7,
-            delay: 0.7
-        })
+        return revealUp("#landing-img", 0.35)
 	})
 
     return (

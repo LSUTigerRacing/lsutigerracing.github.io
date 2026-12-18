@@ -28,23 +28,23 @@ const Join = () => {
             .from("#join-landing-phrase", {
                 opacity: 0,
                 y: -25,
-                delay: 0.3,
-                duration: 0.6,
-                ease: "power1.out",})
+                delay: 0.15,
+                duration: 0.4,
+                ease: "power2.out",})
             .from(".yellow-button", {
                 opacity: 0,
                 y: -25,
-                duration: 0.6,
-                ease: "power1.out",
-        }, "<0.35")
+                duration: 0.4,
+                ease: "power2.out",
+        }, "<0.2")
     }, {scope: landingRef})
 
     useGSAP(() => {
 		gsap.from(".collage-item", {
 			clipPath: " inset(0 0 100% 0)",
-			duration: 0.8,
-			ease: "power1.out",
-			stagger: 0.2,
+			duration: 0.5,
+			ease: "power2.out",
+			stagger: 0.1,
 			scrollTrigger: {
 				trigger: ".join-blurb-collage",
 				start: "top center",
@@ -66,9 +66,9 @@ const Join = () => {
         gsap.from(".join-systems-box", {
             opacity: 0,
             y: 100,
-            duration: 0.8,
-			ease: "power1.out",
-			stagger: 0.2,
+            duration: 0.5,
+			ease: "power2.out",
+			stagger: 0.1,
 			scrollTrigger: {
 				trigger: ".systems-container",
 				start: "top center",
