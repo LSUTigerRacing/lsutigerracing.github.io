@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/all';
 import { horizontalLoop } from '../helpers/horizontalLoop';
 
 import { Link } from 'react-router-dom';
-import { holdForReveal } from '../helpers/intro';
 
 import Landing from "../assets/images/Home/Landing.jpg";
 import Hero from "../assets/images/Home/Hero.jpg";
@@ -34,15 +33,12 @@ gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
-	const { contextSafe } = useGSAP(() => {
-		const revealTagline = contextSafe(() => {
-			gsap.from(".home-landing-tagline", {
-				y: 60,
-				opacity: 0,
-				duration: 1
-			})
+	useGSAP(() => {
+		gsap.from(".home-landing-tagline", {
+			y: 60,
+			opacity: 0,
+			duration: 1
 		})
-		const holdTagline = holdForReveal(revealTagline)
 
 		gsap.from(".home-redirect", {
 			clipPath: "inset(0 0 100% 0)",
@@ -78,7 +74,6 @@ const Home = () => {
 			}
 		})
 
-		return holdTagline
 	})
 
 	return (
