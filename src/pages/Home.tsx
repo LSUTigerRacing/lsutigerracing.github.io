@@ -62,6 +62,23 @@ const Home = () => {
 			paddingRight: 45
 		});
 
+		// Parallax: the photo is taller than its frame and drifts slower than the page.
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			gsap.fromTo(".home-white-section-hero-img",
+				{ yPercent: -10 },
+				{
+					yPercent: 10,
+					ease: "none",
+					scrollTrigger: {
+						trigger: ".home-white-section-hero",
+						start: "top bottom",
+						end: "bottom top",
+						scrub: true
+					}
+				}
+			)
+		}
+
 		gsap.from("#home-competition-image", {
 			clipPath: "inset(0 0 100% 0)",
 			duration: 0.5,
@@ -190,7 +207,7 @@ const Home = () => {
 				<img
 					src={Hero}
 					alt="Racing car"
-					className="absolute inset-0 w-full h-full object-cover"
+					className="home-white-section-hero-img"
 				/>
 				
 				{/* Gradient Overlay */}
