@@ -72,51 +72,31 @@
 
 .home-redirect-section {
     width: var(--default-width);
-    height: fit-content;
-    
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));    
-    justify-content: space-between;
-
-    gap: 3%;
 
     margin-inline: auto;
-    padding-block: 5rem;
-    padding-bottom: 7rem;
+    padding-block: 5rem 7rem;
 }
 
-@media (max-width: 800px) {
-    .home-redirect-section {
-        grid-template-columns: repeat(2, minmax(0, 1fr));    
-    }
+.home-redirect-label {
+    color: var(--tinted-white);
+    margin-bottom: 1.5rem;
 }
 
-@media (max-width: 475px) {
-    .home-redirect-section {
-        grid-template-columns: repeat(1, minmax(0, 1fr));  
-        padding-bottom: 10rem;
-  
-    }
+.home-redirect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
 }
 
+/* The whole card is the link, so the photo, title and text are all clickable. */
 .home-redirect {
-    flex: 1;
+    display: block;
     clip-path: inset(0 0 0 0);
 }
 
 .home-redirect-img-container {
-    width: 100%;
-    height: 60vh;
-
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    margin-block: 0.25rem;
-}
-
-@media (max-width: 475px) {
-    .home-redirect-img-container {
-        height: 40vh;
-        margin-block: 0.25rem;
-    }
 }
 
 .home-redirect-img-container img {
@@ -124,21 +104,64 @@
     height: 100%;
     object-fit: cover;
 
-    transition: transform 0.25s ease-out;
+    transition: transform 0.3s ease-out;
 }
 
-.home-redirect-img-container:hover img {
+.home-redirect-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    border-top: 2px solid var(--standard-yellow);
+}
+
+.home-redirect-title span {
+    font-size: 1.6rem;
+    color: var(--standard-yellow);
+    transition: transform 0.3s ease-out;
+}
+
+.home-redirect:hover img,
+.home-redirect:focus-visible img {
     transform: scale(1.05);
 }
 
-@media (max-width: 850px) {
-    .redirect {
-        flex-direction: column;
+.home-redirect:hover .home-redirect-title span,
+.home-redirect:focus-visible .home-redirect-title span {
+    transform: translateX(0.5rem);
+}
+
+.home-redirect:focus-visible {
+    outline: 2px solid var(--standard-yellow);
+    outline-offset: 6px;
+}
+
+@media (max-width: 800px) {
+    .home-redirect-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3rem;
+    }
+
+    .home-redirect-img-container {
+        aspect-ratio: 4 / 3;
     }
 }
 
 .home-white-section-hero {
     height: 92vh;
+}
+
+/* Taller than its frame so the parallax shift never shows an edge. */
+.home-white-section-hero-img {
+    position: absolute;
+    top: -15%;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    object-fit: cover;
 }
 
 @media (max-width: 800px) {
@@ -155,45 +178,67 @@
 
 .home-competition-section {
     width: var(--wide-width);
-    height: 60vh;
 
     margin-inline: auto;
     margin-block: 7.5rem;
+}
 
+/* Heading on the left, the two paragraphs stacked on the right. */
+.home-competition-intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+
+    margin-bottom: 3rem;
+}
+
+.home-competition-intro > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.home-competition-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
 }
 
-.home-competition-big-image {
+/* Square, but never taller than the screen minus the floating navbar (~88px),
+   the caption (~113px) and some breathing room, so photo + caption fit in one view. */
+.home-competition-step img {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: calc(100svh - 17rem);
     object-fit: cover;
 }
 
+.home-competition-step figcaption {
+    padding-top: 1rem;
+    border-top: 2px solid var(--standard-purple);
+    margin-top: 1rem;
+}
+
+.home-competition-step figcaption span {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--standard-purple);
+}
+
 @media (max-width: 800px) {
-    .home-competition-section {
-        height: fit-content;
-        /* grid-template-columns: repeat(2, minmax(0, 1fr)); */
-        display: flex;
-        flex-direction: column;
+    .home-competition-intro,
+    .home-competition-strip {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .home-competition-big-image {
-        height: 42rem;
-        grid-column: span 2;
+    .home-competition-intro {
+        gap: 1.25rem;
     }
-}
 
-.home-competition-content {
-    grid-column: span 2;
-}
-
-.home-competition-column {
-    display: flex;
-    flex-direction: column;
-
-    justify-content: space-between;
+    /* Stacked photos get shorter so each one doesn't fill the phone screen. */
+    .home-competition-step img {
+        aspect-ratio: 4 / 3;
+    }
 }
 
 .home-end-section {

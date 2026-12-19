@@ -8,9 +8,9 @@ import { Link } from 'react-router-dom';
 import Landing from "../assets/images/Home/Landing.jpg";
 import Hero from "../assets/images/Home/Hero.jpg";
 
-import About from "../assets/images/Home/About.jpg";
-import Join from "../assets/images/Home/Join.jpg";
-import Sponsor from "../assets/images/Home/Sponsor.jpg";
+import TeamPhoto from "../assets/images/Home/Join.jpg";
+import CarsPhoto from "../assets/images/Home/Sponsor.jpg";
+import SystemsPhoto from "../assets/images/Team/SystemPowertrain.jpg";
 
 // Carousel
 import Tilt from "../assets/images/Home/Carousel/Tilt.jpg"
@@ -30,6 +30,20 @@ import Solidworks from "../assets/images/Home/Sponsor-Icons/Solidworks.png"
 import { useState } from 'react';
 
 gsap.registerPlugin(useGSAP);
+
+// "Explore" cards: the pages the Sponsor/Join blocks at the bottom don't already cover.
+const EXPLORE_LINKS = [
+	{ to: "/team", image: TeamPhoto, title: "Meet the team", text: "The engineers, managers, and builders behind this year's car." },
+	{ to: "/cars", image: CarsPhoto, title: "Our cars", text: "Every car we've raced, from our combustion years to today's electric builds." },
+	{ to: "/join", image: SystemsPhoto, title: "Find your system", text: "Chassis, powertrain, software, business, or PR: see where you'd fit." },
+];
+
+// The competition section's photo strip, in the order a competition runs.
+const COMPETITION_STEPS = [
+	{ image: Tilt, alt: "Car on the tilt table at technical inspection", title: "Technical inspection", text: "Before the car turns a wheel, it has to pass safety checks like the tilt test." },
+	{ image: Judge, alt: "Team members presenting to a judge", title: "Static events", text: "We defend our design, cost, and business decisions to industry judges." },
+	{ image: Run, alt: "Car driving at an autocross event", title: "Dynamic events", text: "Acceleration, autocross, and endurance show what the car can do on track." },
+];
 gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
@@ -62,13 +76,30 @@ const Home = () => {
 			paddingRight: 45
 		});
 
-		gsap.from("#home-competition-image", {
+		// Parallax: the photo is taller than its frame and drifts slower than the page.
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			gsap.fromTo(".home-white-section-hero-img",
+				{ yPercent: -10 },
+				{
+					yPercent: 10,
+					ease: "none",
+					scrollTrigger: {
+						trigger: ".home-white-section-hero",
+						start: "top bottom",
+						end: "bottom top",
+						scrub: true
+					}
+				}
+			)
+		}
+
+		gsap.from(".home-competition-step img", {
 			clipPath: "inset(0 0 100% 0)",
 			duration: 0.5,
 			ease: "power2.out",
 			stagger: 0.1,
 			scrollTrigger: {
-				trigger: ".home-competition-section",
+				trigger: ".home-competition-strip",
 				start: "top center",
 				// markers: true
 			}
@@ -166,31 +197,28 @@ const Home = () => {
 			<div className="purple-line mb-[5rem]"/>
 
 			<section className="home-redirect-section">
-				<Redirect
-					to="/about"
-					image={About}
-					title="About Us"
-					description="We started as a curriculum-integrated program. Now, we grow as our own independent team. Learn more about our history behind TigerRacing."
-				/>
-				<Redirect
-					to="/join"
-					image={Join}
-					title="Join Us"
-					description="Be part of something bigger. Whether you're designing battery systems or managing the build schedule, there's a place for you on our team."
-				/>
-				<Redirect
-					to="/cars"
-					image={Sponsor}
-					title="Sponsor Us"
-					description="Help us push the boundaries of electric vehicle technology. Your support fuels innovation and gives students real-world engineering experience."
-				/>
+				<h3 className="home-redirect-label">Explore TigerRacing</h3>
+				<div className="home-redirect-grid">
+					{EXPLORE_LINKS.map(link => (
+						<Link key={link.to} to={link.to} className="home-redirect">
+							<div className="home-redirect-img-container">
+								<img src={link.image} alt="" />
+							</div>
+							<div className="home-redirect-title">
+								<h3>{link.title}</h3>
+								<span aria-hidden="true">→</span>
+							</div>
+							<p>{link.text}</p>
+						</Link>
+					))}
+				</div>
 			</section>
 			<div className="flex-center relative w-screen overflow-hidden home-white-section-hero">
 				{/* Background Image */}
 				<img
 					src={Hero}
 					alt="Racing car"
-					className="absolute inset-0 w-full h-full object-cover"
+					className="home-white-section-hero-img"
 				/>
 				
 				{/* Gradient Overlay */}
@@ -214,53 +242,30 @@ const Home = () => {
 				</div>
 
 				<section className='home-competition-section'>
-					<img
-						src={Tilt}
-						className='home-competition-big-image'
-						alt="Tilt Test"
-						id='home-competition-image'
-					/>
-					<div className='home-competition-content flex flex-col'>
-						<div className='pb-3 max-w-[48%]'>
-							<h3>Where Theory Meets Reality</h3>
+					<div className='home-competition-intro'>
+						<h2>Where Theory Meets Reality</h2>
+						<div>
+							<p>
+								Every year, we compete at Formula SAE Electric events against top engineering programs from around the world. The competition tests every aspect of our car through dynamic events like acceleration, autocross, and endurance, plus static events where we defend our design choices to industry judges.
+							</p>
+							<p>
+								These competitions push us to our limits. Track time reveals what works and what needs improvement. Judge feedback challenges our assumptions. Every event teaches us something new about engineering, teamwork, and what it takes to build a winning vehicle.
+							</p>
 						</div>
-						<div className='flex flex-col justify-between gap-4 flex-1'>
-							<div className='flex gap-8'>
-								<div className='flex-1'>
-									<p>
-										Every year, we compete at Formula SAE Electric events against top engineering programs from around the world. The competition tests every aspect of our car through dynamic events like acceleration, autocross, and endurance, plus static events where we defend our design choices to industry judges.
-									</p>
-								</div>
-								<div className='flex-1'>
-									<p>
-										These competitions push us to our limits. Track time reveals what works and what needs improvement. Judge feedback challenges our assumptions. Every event teaches us something new about engineering, teamwork, and what it takes to build a winning vehicle.
-									</p>
-								</div>
-							</div>
-
-							<div className='flex gap-8 min-h-[50%]'>
-								<div className='flex-1'>
-									<img
-										src={Judge}
-										className='w-full h-full object-cover'
-										alt="Judging at Competition"
-										id='home-competition-image'
-									/>
-								</div>
-								<div className='flex-1'>
-									<img
-										src={Run}
-										className='w-full h-full object-cover'
-										alt="Car Driving"
-										id='home-competition-image'
-									/>
-								</div>
-							</div>
-						</div>
-
-						
 					</div>
 
+					<div className='home-competition-strip'>
+						{COMPETITION_STEPS.map((step, i) => (
+							<figure key={step.title} className='home-competition-step'>
+								<img src={step.image} alt={step.alt} />
+								<figcaption>
+									<span>{String(i + 1).padStart(2, '0')}</span>
+									<h3>{step.title}</h3>
+									<p>{step.text}</p>
+								</figcaption>
+							</figure>
+						))}
+					</div>
 				</section>
 
 			<div className='home-end-section'>
@@ -295,26 +300,3 @@ const Home = () => {
 };
 
 export default Home;
-
-const Redirect = ( props: { to: any; image: any; title: any; description: any; } ) => {
-    const {
-        to,
-        image,
-        title,
-        description
-    } = props;
-    return (
-        <div className="home-redirect">
-            <h3>{title}</h3>
-			<Link to={to}>
-				<div className="home-redirect-img-container">
-					<img
-						src={image}
-						alt={title}
-					/>
-				</div>
-			</Link>
-            <p>{description}</p>
-        </div>
-    )
-}
