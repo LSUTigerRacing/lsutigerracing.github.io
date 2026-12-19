@@ -204,9 +204,12 @@
     gap: 1.25rem;
 }
 
+/* Square, but never taller than the screen minus the floating navbar (~88px),
+   the caption (~113px) and some breathing room, so photo + caption fit in one view. */
 .home-competition-step img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
+    max-height: calc(100svh - 17rem);
     object-fit: cover;
 }
 
