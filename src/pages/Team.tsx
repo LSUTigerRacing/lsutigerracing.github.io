@@ -12,7 +12,6 @@ import SystemBusiness from "../assets/images/Team/SystemBusiness.jpg";
 import SystemPublicRelations from "../assets/images/Team/SystemPublicRelations.jpg";
 import SystemSoftware from "../assets/images/Team/SystemSoftware.jpg";
 
-import DownArrow from "../assets/images/General/BIG-DOWN-ARROW.png"
 
 import Linkedin from "../assets/images/General/icons/linkedin.png"
 import Mail from "../assets/images/General/icons/mail.png"
@@ -39,7 +38,7 @@ const Team = () => {
                 duration: 0.35,
                 ease: "power2.out"
             })
-            .from(".team-redirect-container", {
+            .from(".team-redirect-container, .team-scroll-cue", {
                 opacity: 0,
                 y: 30,
                 delay: 0.05,
@@ -53,12 +52,12 @@ const Team = () => {
         <section className="team-landing" ref={landingRef}>
             <div className="text-center" id="team-landing-text">
                 <h1 className="max-w-[85vw] mx-auto">Meet the hands behind the wheel.</h1>
-                <p className="my-3">
-                    TigerRacing is split into five different systems similar to a real engineering business operation.<br/>
-                    Click on the icons to learn more!
+                <p className="team-landing-sub">
+                    TigerRacing runs like a small engineering company, split into systems that each build one part of the car or the team.
+                    Pick one to see what it does and how to join.
                 </p>
             </div>
-            <section className="team-redirect-container mt-1 mb-5">
+            <nav className="team-redirect-container" aria-label="Systems">
                 <Redirect
                     to="/join/chassis"
                     image={SystemChassis}
@@ -89,19 +88,21 @@ const Team = () => {
                     title="Software"
                     description="Builds internal web tools and embedded devices to improve team productivity."
                 />
-            </section>
-            <div className="w-fit flex flex-col gap-3 mx-auto items-center">
-                <h2>Meet the 2027 Team</h2>
-                <img
-                    src={DownArrow}
-                    className="w-[10%]"
-                    alt="Down Arrow"
-                />
-            </div>
+            </nav>
+            <button
+                className="team-scroll-cue"
+                onClick={() => document.getElementById("team-board")?.scrollIntoView({ behavior: "smooth" })}
+            >
+                See this year's team
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            </button>
         </section>
         <div className="purple-line"/>
 
-        <section className="team-board">
+        <section className="team-board" id="team-board">
+            <h2 className="team-board-title">The 2026–27 board</h2>
             <div className="team-board-filters">
                 {(["All", ...SYSTEMS] as const).map(option => (
                     <button
@@ -137,30 +138,16 @@ const Team = () => {
 
 export default Team;
 
-const Redirect = ( props: { to: any; image: any; title: any; description: any; } ) => {
-    const {
-        to,
-        image,
-        title,
-        description
-    } = props;
-    return (
-        <div
-            className="team-redirect"
-        >
+// One pane of the system band; the whole pane links to that system's join page.
+const Redirect = ({ to, image, title, description }: { to: string; image: string; title: string; description: string }) => (
+    <Link to={to} className="team-redirect">
+        <img src={image} alt="" />
+        <span className="team-redirect-text">
             <h3>{title}</h3>
-            <Link to={to}>
-                <div className="team-redirect-img-container">
-                    <img
-                        src={image}
-                        alt={title}
-                    />
-                </div>
-            </Link>
-            <p className="text-[0.8rem]">{description}</p>
-        </div>
-    )
-}
+            <span>{description}</span>
+        </span>
+    </Link>
+)
 
 const SYSTEMS = ["Admin", "Chassis", "Powertrain", "Business & PR"] as const;
 type System = typeof SYSTEMS[number];

@@ -1,78 +1,229 @@
+/* landing fills the first screen: headline on top, band in the middle, scroll cue at the bottom */
 .team-landing {
     width: var(--default-width);
-    padding-block: 15vh;
     margin-inline: auto;
+    min-height: 100svh;
+    padding-block: 6.5rem 5rem;  /* top clears the navbar, bottom leaves room for the cue */
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.75rem;
 }
 
-@media (max-widtH: 475px) {
-    .team-landing {
-        padding-block: 12vh;
-    }
+.team-scroll-cue {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: rgb(255 255 255 / 0.85);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s ease-out;  /* not opacity: GSAP fades it in on load */
 }
 
-.team-redirect-img-container {
-    width: 100%;
-    height: 32.5vh;
+.team-scroll-cue svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    animation: team-cue-bob 1.8s ease-in-out infinite;
+}
+
+.team-scroll-cue:hover,
+.team-scroll-cue:focus-visible {
+    color: var(--standard-yellow);
+}
+
+@keyframes team-cue-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+.team-landing-sub {
+    max-width: 38rem;
+    margin: 1rem auto 0;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+/* ---- system band: one continuous strip of photos, the hovered pane widens to show its description ---- */
+.team-redirect-container {
+    position: relative;
+    display: flex;
+    height: min(24rem, 45svh);
+    border-radius: 28px;
     overflow: hidden;
-    
-    margin-block: 0.25rem;
 }
 
-.team-redirect-img-container img{
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
+.team-redirect {
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: white;
+    transition: flex-grow 0.45s cubic-bezier(0.3, 0, 0.2, 1);
 }
 
-.team-redirect > * {
-    width: 100%;
+.team-redirect + .team-redirect {
+    border-left: 2px solid var(--standard-purple);
 }
 
 .team-redirect img {
-    object-fit: cover;
-    transition: transform 0.25s ease-out;
-
-}
-
-.team-redirect-img-container:hover img {
-    transform: scale(1.1);
-}
-
-.team-redirect-container {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
 
+.team-redirect::before,
+.team-redirect::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* base: only the bottom third darkens, enough to read the title */
+.team-redirect::after {
+    background: linear-gradient(to top, rgb(46 0 77 / 0.85) 0%, rgb(46 0 77 / 0.3) 22%, transparent 40%);
+}
+
+/* open pane: a slightly taller fade behind the description */
+.team-redirect::before {
+    background: linear-gradient(to top, rgb(46 0 77 / 0.6) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+.team-redirect-text {
+    position: absolute;
+    inset: auto auto 0 0;
+    width: 24rem;
+    padding: 1.5rem;
     display: grid;
-    
-    grid-template-columns: repeat(5, minmax(0, 1fr));    
-    gap: 1rem;
-
-    margin-inline: auto;
+    grid-template-rows: auto 0fr;  /* description row has no height until the pane opens */
+    row-gap: 0;
+    transition: grid-template-rows 0.35s ease-out, row-gap 0.35s ease-out;
+}
+.team-redirect-text h3 {
+    font-size: 1.5rem;
+    white-space: nowrap;
 }
 
-@media (max-width: 1024px) {
+.team-redirect-text span {
+    min-height: 0;
+    overflow: hidden;
+    max-width: 22rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+}
+.team-redirect:hover,
+.team-redirect:focus-visible {
+    flex-grow: 2.2;
+}
+
+.team-redirect:hover .team-redirect-text,
+.team-redirect:focus-visible .team-redirect-text {
+    grid-template-rows: auto 1fr;
+    row-gap: 0.5rem;
+}
+
+.team-redirect:hover .team-redirect-text span,
+.team-redirect:focus-visible .team-redirect-text span {
+    opacity: 0.9;
+    transition-delay: 0.15s;
+}
+
+.team-redirect:hover::before,
+.team-redirect:focus-visible::before {
+    opacity: 1;
+}
+
+.team-redirect:hover .team-redirect-text h3,
+.team-redirect:focus-visible .team-redirect-text h3 {
+    color: var(--standard-yellow);
+}
+
+.team-redirect:focus-visible {
+    outline: 3px solid var(--standard-yellow);
+    outline-offset: -3px;
+}
+
+/* touch and narrow screens: no hover, so stack the panes as rows with the description always shown */
+@media (max-width: 900px), (hover: none) {
     .team-redirect-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));    
+        flex-direction: column;
+        height: auto;
     }
 
-    .team-redirect-img-container {
-        height: 30vh;
+    .team-redirect {
+        min-height: 7.5rem;
+    }
+
+    .team-redirect + .team-redirect {
+        border-left: 0;
+        border-top: 2px solid var(--standard-purple);
+    }
+
+    .team-redirect-text {
+        position: relative;
+        width: auto;
+        padding: 1.25rem;
+        min-height: 7.5rem;
+        align-content: end;
+        grid-template-rows: auto auto;  /* description always shown */
+        row-gap: 0.4rem;
+    }
+
+    .team-redirect-text span {
+        opacity: 0.9;
+    }
+
+    .team-redirect::after {
+        background: linear-gradient(to right, rgb(46 0 77 / 0.85) 0%, rgb(46 0 77 / 0.45) 55%, transparent 90%);
     }
 }
 
-@media (max-width: 750px) {
-    .team-redirect-container {
-            grid-template-columns: repeat(2, minmax(0, 1fr));    
+/* stacked band is taller than one screen, so the cue just follows it */
+@media (max-width: 900px), (hover: none) {
+    .team-landing {
+        min-height: 0;
+        padding-block: 7rem 2rem;
+        gap: 2rem;
+    }
+
+    .team-scroll-cue {
+        position: static;
+        translate: none;
+        align-self: center;
     }
 }
 
-@media (max-width: 475px) {
-    .team-redirect-container {
-            grid-template-columns: repeat(2, minmax(0, 1fr));    
-    }
+.team-board-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team-redirect, .team-redirect-text, .team-redirect-text span { transition: none; }
+    .team-scroll-cue svg { animation: none; }
 }
 
 .team-board {
+    scroll-margin-top: 2rem;  /* "See this year's team" stops with the title clear of the navbar */
     width: var(--default-width);
     margin-inline: auto;
     padding-block: 4rem 6rem;
