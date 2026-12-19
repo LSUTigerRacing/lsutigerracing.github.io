@@ -1,22 +1,23 @@
-import { useRef } from "react";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { revealUp } from '../../helpers/revealUp';
 import { ScrollTrigger } from 'gsap/all';
 
+import { Link, useLocation } from "react-router-dom";
+
 import DownArrow from "../../assets/images/General/down-arrow.png"
+import { ChassisImages, PowertrainImages, BusinessImages, PublicRelationsImages, SoftwareImages } from "../../assets/images/System-Pages";
 
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 
-const LandingComponent = ( props: { name: any; blurb: any; image: any } ) => {
+const LandingComponent = ( props: { name: string; blurb: string; image: string } ) => {
     const {
         name,
         blurb,
         image
     } = props;
-    // const tl = useRef<gsap.core.Timeline | null>(null);
 
     useGSAP(() => {
         gsap.from("#landing-title", {
@@ -52,12 +53,12 @@ const LandingComponent = ( props: { name: any; blurb: any; image: any } ) => {
                     </a>
                 </div>
   
-                <div className="absolute bottom-0 w-fit h-fit flex items-center gap-4 default-vis">
+                <button className="absolute bottom-0 w-fit h-fit flex items-center gap-4 default-vis explore-cue" onClick={() => scrollToId("subsystems")}>
                     <div className="w-fit">
                         <h3 className="whitespace-nowrap text-[1.rem]">Explore {name}</h3>
                     </div>
-                    <img className="w-[3rem] arrow-icon" src={DownArrow}/>
-                </div>
+                    <img className="w-[3rem] arrow-icon" src={DownArrow} alt=""/>
+                </button>
             </div>
             <div className="white-landing-img-container">
                 <img
@@ -78,43 +79,51 @@ const LandingComponent = ( props: { name: any; blurb: any; image: any } ) => {
                     </a>
                 </div>
                 <div></div> {/* empty div to force proper space of the explore __ on mobile */}
-                <div className="w-fit h-fit py-3 flex items-center text-right gap-4">
+                <button className="w-fit h-fit py-3 flex items-center text-right gap-4 explore-cue" onClick={() => scrollToId("subsystems")}>
                     <div className="w-fit">
                         <h3 className="whitespace-nowrap text-[1.rem]">Explore {name}</h3>
                     </div>
-                    <img className="w-[3rem] arrow-icon" src={DownArrow}/>
-                </div>
+                    <img className="w-[3rem] arrow-icon" src={DownArrow} alt=""/>
+                </button>
             </div>
 
         </section>
   );
 };
 
-const TableOfContents = ( props: { sections: any } ) => {
-    const {
-        sections
-    } = props;
+// Section ids come from titles: "Sponsor Relations" -> "sponsor-relations".
+const slugify = (title: string) => title.toLowerCase().replace(/\s+/g, "-");
 
-    const scrollToSection = ( index: any ) => {
-        const sectionIndex = parseInt(index) - 1;
-    };
+const scrollToId = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+const TableOfContents = ( props: { sections: { index: string; title: string }[] } ) => {
+    const { sections } = props;
 
     return (
-        <div className="table-of-contents">
-            <h3 className="seperator-bottom-sm">Our Subsystems</h3>
-            <div className="table-of-contents-container">
-                {sections.map((section: any) => (
-                    <div className="table-of-contents-item">
-                        <h3>{section.index}</h3>
-                        <h3>{section.title}</h3>
-                    </div>
+        <nav className="table-of-contents" id="subsystems" aria-label="Subsystems">
+            <p className="toc-label">Our Subsystems</p>
+            <ul className="table-of-contents-container">
+                {sections.map((section) => (
+                    <li key={section.index}>
+                        <button
+                            className="table-of-contents-item"
+                            onClick={() => scrollToId(slugify(section.title))}
+                        >
+                            <span className="toc-index">{section.index}</span>
+                            <span className="toc-title">{section.title}</span>
+                        </button>
+                    </li>
                 ))}
-            </div>
-        </div>
+            </ul>
+        </nav>
   );
 };
 
-const SubsystemComponent = ( props: { index: any; title: any; description: any; images: any, layout: any } ) => {
+// Each layout number is one CSS grid arrangement in systems.css.
+// 1: three equal · 2: big left, two stacked right · 3: big top, two below
+// 4: wide left · 5: two equal · 6: wide right · 7: single image
+const SubsystemComponent = ( props: { index: string; title: string; description: string; images: string[]; layout: 1 | 2 | 3 | 4 | 5 | 6 | 7 } ) => {
     const {
         index,
         title,
@@ -123,152 +132,56 @@ const SubsystemComponent = ( props: { index: any; title: any; description: any; 
         layout
     } = props;
     return (
-        <>
-            <div className="purple-line mt-10"/>
-            <div className="subsystem-component mt-5">
-                <h2 className="text-[var(--purple-line)]">{index}</h2>
-                
-                <div className="subsystem-content">
-                    <h2 className="seperator-bottom-sm">{title}</h2>
-                    <p className="seperator-bottom-sm whitespace-pre-line">{description}</p>
-                
-                    {layout == 1 && (
-                        <Collage3Equal images={images} />
-                    )}
-                    {layout == 2 && (
-                        <Collage3Side images={images} />
-                    )}
-                    {layout == 3 && (
-                        <Collage3Bottom images={images} />
-                    )}
-                    {layout == 4 && (
-                        <Collage2Right images={images} />
-                    )}
-                    {layout == 5 && (
-                        <Collage2Center images={images} />
-                    )}
-                    {layout == 6 && (
-                        <Collage2Left images={images} />
-                    )} 
-                    {layout == 7 && (
-                        <CollageSingle images={images} />
-                    )}
+        <section className="subsystem-component" id={slugify(title)}>
+            <header className="subsystem-header">
+                <span className="subsystem-index">{index}</span>
+                <h2>{title}</h2>
+            </header>
+
+            <div className="subsystem-content">
+                <p className="whitespace-pre-line">{description}</p>
+                <div className={`subsystem-collage collage-${layout}`}>
+                    {images.map((src, i) => (
+                        <img key={src} src={src} alt={`${title} photo ${i + 1}`} loading="lazy" />
+                    ))}
                 </div>
-
             </div>
-        </>
-
+        </section>
   );
 };
 
-const Collage3Equal = ( props: { images: any }) => {
-    const { images } = props;
+const SYSTEMS = [
+    { to: "/join/chassis", name: "Chassis", image: ChassisImages.Landing },
+    { to: "/join/powertrain", name: "Powertrain", image: PowertrainImages.Landing },
+    { to: "/join/business", name: "Business", image: BusinessImages.Landing },
+    { to: "/join/public-relations", name: "Public Relations", image: PublicRelationsImages.Landing },
+    { to: "/join/software", name: "Software", image: SoftwareImages.Landing },
+];
+
+// End-of-page links to every system except the one being viewed.
+const SystemNav = () => {
+    const { pathname } = useLocation();
+
     return (
-        <div className="subsystem-collage collage-equal">
-            <img
-                src={images[0]}
-            />
-            <img
-                src={images[1]}
-            />
-            <img
-                src={images[2]}
-            />
-        </div>       
-    )
-}
+        <nav className="system-nav" aria-label="Other systems">
+            <p className="toc-label">More Systems</p>
+            <ul className="system-nav-grid">
+                {SYSTEMS.filter((system) => system.to !== pathname).map((system) => (
+                    <li key={system.to}>
+                        <Link to={system.to} className="system-nav-card">
+                            <span className="system-nav-photo">
+                                <img src={system.image} alt="" loading="lazy" />
+                            </span>
+                            <span className="system-nav-name">
+                                {system.name}
+                                <span aria-hidden="true">→</span>
+                            </span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    );
+};
 
-const Collage3Side = ( props: { images: any }) => {
-    const { images } = props;
-    return (
-        <div className="subsystem-collage collage-hero-side">
-            <img
-                src={images[0]}
-            />
-            <div className="collage-hero-side-right">
-                <img
-                    src={images[1]}
-                />
-                <img
-                    src={images[2]}
-                />
-            </div>
-        </div>       
-    )
-}
-
-const Collage3Bottom = ( props: { images: any }) => {
-    const { images } = props;
-    return (
-        <div className="subsystem-collage collage-hero-bottom">
-            <img
-                src={images[0]}
-            />
-            <div className="collage-hero-bottom-top">
-                <img
-                    src={images[1]}
-                />
-                <img
-                    src={images[2]}
-                />
-            </div>
-        </div>       
-    )
-}
-
-const Collage2Right = ( props: { images: any }) => {
-    const { images } = props;
-    return (
-        <div className="subsystem-collage collage-2-right">
-            <img
-                src={images[0]}
-            />
-            <img
-                src={images[1]}
-            />
-        </div>       
-    )
-}
-
-const Collage2Center = ( props: { images: any }) => {
-    const { images } = props;
-    return (
-        <div className="subsystem-collage collage-2-center">
-            <img
-                src={images[0]}
-            />
-            <img
-                src={images[1]}
-            />
-        </div>       
-    )
-}
-
-
-const Collage2Left = ( props: { images: any }) => {
-    const { images } = props;
-    return (
-        <div className="subsystem-collage collage-2-left">
-            <img
-                src={images[0]}
-            />
-            <img
-                src={images[1]}
-            />
-        </div>       
-    )
-}
-
-const CollageSingle = ( props: { images: any }) => {
-    const { images } = props;
-    return (
-        <div className="collage-1-single">
-            <img
-                src={images[0]}
-            />
-        </div>       
-    )
-}
-
-
-export { LandingComponent, SubsystemComponent, TableOfContents };
+export { LandingComponent, SubsystemComponent, TableOfContents, SystemNav };
