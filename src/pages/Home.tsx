@@ -41,8 +41,8 @@ const EXPLORE_LINKS = [
 // The competition section's photo strip, in the order a competition runs.
 const COMPETITION_STEPS = [
 	{ image: Tilt, alt: "Car on the tilt table at technical inspection", title: "Technical inspection", text: "Before the car turns a wheel, it has to pass safety checks like the tilt test." },
-	{ image: Run, alt: "Car driving at an autocross event", title: "Dynamic events", text: "Acceleration, autocross, and endurance show what the car can do on track." },
 	{ image: Judge, alt: "Team members presenting to a judge", title: "Static events", text: "We defend our design, cost, and business decisions to industry judges." },
+	{ image: Run, alt: "Car driving at an autocross event", title: "Dynamic events", text: "Acceleration, autocross, and endurance show what the car can do on track." },
 ];
 gsap.registerPlugin(ScrollTrigger);
 
