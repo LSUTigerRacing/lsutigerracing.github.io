@@ -1,24 +1,3 @@
-.car-overlay {
-    width: 100%;
-    height: 100%;
-
-    position: absolute;
-    bottom: 0;
-    left: 0;
-	right: 0;
-
-	display: flex;
-	justify-content: space-between;
-	align-items: flex-end;
-
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.7) 0%,
-        rgba(0, 0, 0, 0) 30%,
-        transparent 100%
-    );
-}
-
 .car-grid {
     width: var(--default-width);
 
@@ -41,7 +20,34 @@
     height: 60vh;
     overflow: hidden;
     position: relative;
+}
 
+/* One row pinned to the bottom of the photo: name/year left, button right.
+   The gradient sits behind just this row so the white text stays readable. */
+.car-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 4rem 1.5rem 1.25rem;
+
+    color: white;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.car-info h3 {
+    font-size: 1.6rem;
+    line-height: 1.1;
+}
+
+.car-info p {
+    font-size: 0.9rem;
+    opacity: 0.85;
 }
 
 .car-box img {
@@ -54,6 +60,50 @@
 } 
 
 
-.car-box:hover img {
-    transform: scale(1.05);  
+/* Copy of a card photo that grows to full screen on click (openCar in Cars.tsx) */
+.car-grow {
+    position: fixed;
+    z-index: 1000; /* above the navbar while it grows */
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.car-box:hover img,
+.car-box:focus-visible img {
+    transform: scale(1.05);
+}
+
+/* "View car →" pill: always shown so touch users see the card is a link */
+.car-cta {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    color: white;
+
+    border: 1.5px solid white;
+    border-radius: 999px;
+
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.car-cta span {
+    transition: transform 0.2s;
+}
+
+.car-box:hover .car-cta,
+.car-box:focus-visible .car-cta {
+    background-color: var(--standard-yellow);
+    border-color: var(--standard-yellow);
+    color: var(--standard-purple);
+}
+
+.car-box:hover .car-cta span,
+.car-box:focus-visible .car-cta span {
+    transform: translateX(4px);
 } 

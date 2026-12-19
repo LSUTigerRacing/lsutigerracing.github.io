@@ -3,7 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { revealUp } from '../helpers/revealUp';
 import { ScrollTrigger } from 'gsap/all';
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { EVImages, ICImages, PreClubImages, LandingICImages } from "../assets/images/Cars";
 
 import DownArrow from "../assets/images/General/down-arrow.png"
@@ -183,43 +183,43 @@ const Cars = () => {
 
 		<section className="car-grid">
 			<CarBox
-				name="⠀"
+				name=""
 				year="2012"
 				type="IC"
 				image={PreClubImages.y2012}
 			/>
 			<CarBox
-				name="⠀"
+				name=""
 				year="2011"
 				type="IC"
 				image={PreClubImages.y2011}
 			/>
 			<CarBox
-				name="⠀"
+				name=""
 				year="2009"
 				type="IC"
 				image={PreClubImages.y2009}
 			/>
 			<CarBox
-				name="⠀"
+				name=""
 				year="2007-2008"
 				type="IC"
 				image={PreClubImages.y200708}
 			/>
 			<CarBox
-				name="⠀"
+				name=""
 				year="2006"
 				type="IC"
 				image={PreClubImages.y2006}
 			/>
 			<CarBox
-				name="⠀"
+				name=""
 				year="1993"
 				type="IC"
 				image={PreClubImages.y1993}
 			/>
 			<CarBox
-				name="⠀"
+				name=""
 				year="1983"
 				type="IC"
 				image={PreClubImages.y1983}
@@ -231,28 +231,44 @@ const Cars = () => {
 
 export default Cars;
 
-const CarBox = ( props: { name: any, year: any, type: any, image: any } ) => {
-    const {
-		name,
-		year,
-		type,
-        image
-    } = props;
-    
-    return ( 
-        <Link to={`/cars/${year}`} className="car-box">
-			<img 
-				src={image} 
-				alt={`${year} car`} 
-			/>
-			<div className="car-overlay">
-				<div className="w-[var(--default-width)] mx-auto mb-3 flex justify-between">
-					<span>
-						<p>{name}</p>
-						<h3 className="leading-6">{year}</h3>
-					</span>
-					<h2>{type}</h2>
+const CarBox = ( props: { name: string, year: string, type: string, image: string } ) => {
+    const { name, year, type, image } = props;
+	const navigate = useNavigate();
+	const to = `/cars/${year}`;
+
+	// Grow this card's photo into the car page's full-screen photo:
+	// lay a copy of the photo over the card, grow it to fill the screen, switch to the
+	// car page underneath (its photo is in the same full-screen spot), then fade the copy.
+	// The copy is attached to <body>, outside React, so it survives the Cars page unmounting.
+	const openCar = (e: React.MouseEvent<HTMLAnchorElement>) => {
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const newTab = e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0;
+		if (reduceMotion || newTab) return; // plain link
+
+		e.preventDefault();
+		const box = e.currentTarget.getBoundingClientRect();
+		const copy = document.createElement("img");
+		copy.src = image;
+		copy.className = "car-grow";
+		Object.assign(copy.style, { top: `${box.top}px`, left: `${box.left}px`, width: `${box.width}px`, height: `${box.height}px` });
+		document.body.appendChild(copy);
+
+		gsap.timeline({ onComplete: () => copy.remove() })
+			.to(copy, { top: 0, left: 0, width: "100vw", height: "100vh", borderRadius: 0, duration: 0.6, ease: "power2.inOut" })
+			.add(() => { navigate(to); })
+			.to(copy, { opacity: 0, duration: 0.3, delay: 0.1 });
+	};
+
+    return (
+        <Link to={to} onClick={openCar} className="car-box">
+			<img src={image} alt={`${year} car`} />
+			<div className="car-info">
+				<div>
+					{/* pre-club cars have no name, so the year becomes the title */}
+					<h3>{name || year}</h3>
+					<p>{name && `${year} · `}{type}</p>
 				</div>
+				<span className="car-cta">View car <span aria-hidden="true">→</span></span>
 			</div>
         </Link>
     )
