@@ -165,45 +165,64 @@
 
 .home-competition-section {
     width: var(--wide-width);
-    height: 60vh;
 
     margin-inline: auto;
     margin-block: 7.5rem;
+}
 
+/* Heading on the left, the two paragraphs stacked on the right. */
+.home-competition-intro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+
+    margin-bottom: 3rem;
+}
+
+.home-competition-intro > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.home-competition-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
 }
 
-.home-competition-big-image {
+.home-competition-step img {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
 }
 
+.home-competition-step figcaption {
+    padding-top: 1rem;
+    border-top: 2px solid var(--standard-purple);
+    margin-top: 1rem;
+}
+
+.home-competition-step figcaption span {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--standard-purple);
+}
+
 @media (max-width: 800px) {
-    .home-competition-section {
-        height: fit-content;
-        /* grid-template-columns: repeat(2, minmax(0, 1fr)); */
-        display: flex;
-        flex-direction: column;
+    .home-competition-intro,
+    .home-competition-strip {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .home-competition-big-image {
-        height: 42rem;
-        grid-column: span 2;
+    .home-competition-intro {
+        gap: 1.25rem;
     }
-}
 
-.home-competition-content {
-    grid-column: span 2;
-}
-
-.home-competition-column {
-    display: flex;
-    flex-direction: column;
-
-    justify-content: space-between;
+    /* Stacked photos get shorter so each one doesn't fill the phone screen. */
+    .home-competition-step img {
+        aspect-ratio: 4 / 3;
+    }
 }
 
 .home-end-section {

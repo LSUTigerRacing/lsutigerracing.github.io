@@ -30,6 +30,13 @@ import Solidworks from "../assets/images/Home/Sponsor-Icons/Solidworks.png"
 import { useState } from 'react';
 
 gsap.registerPlugin(useGSAP);
+
+// The competition section's photo strip, in the order a competition runs.
+const COMPETITION_STEPS = [
+	{ image: Tilt, alt: "Car on the tilt table at technical inspection", title: "Technical inspection", text: "Before the car turns a wheel, it has to pass safety checks like the tilt test." },
+	{ image: Run, alt: "Car driving at an autocross event", title: "Dynamic events", text: "Acceleration, autocross, and endurance show what the car can do on track." },
+	{ image: Judge, alt: "Team members presenting to a judge", title: "Static events", text: "We defend our design, cost, and business decisions to industry judges." },
+];
 gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
@@ -79,13 +86,13 @@ const Home = () => {
 			)
 		}
 
-		gsap.from("#home-competition-image", {
+		gsap.from(".home-competition-step img", {
 			clipPath: "inset(0 0 100% 0)",
 			duration: 0.5,
 			ease: "power2.out",
 			stagger: 0.1,
 			scrollTrigger: {
-				trigger: ".home-competition-section",
+				trigger: ".home-competition-strip",
 				start: "top center",
 				// markers: true
 			}
@@ -231,53 +238,30 @@ const Home = () => {
 				</div>
 
 				<section className='home-competition-section'>
-					<img
-						src={Tilt}
-						className='home-competition-big-image'
-						alt="Tilt Test"
-						id='home-competition-image'
-					/>
-					<div className='home-competition-content flex flex-col'>
-						<div className='pb-3 max-w-[48%]'>
-							<h3>Where Theory Meets Reality</h3>
+					<div className='home-competition-intro'>
+						<h2>Where Theory Meets Reality</h2>
+						<div>
+							<p>
+								Every year, we compete at Formula SAE Electric events against top engineering programs from around the world. The competition tests every aspect of our car through dynamic events like acceleration, autocross, and endurance, plus static events where we defend our design choices to industry judges.
+							</p>
+							<p>
+								These competitions push us to our limits. Track time reveals what works and what needs improvement. Judge feedback challenges our assumptions. Every event teaches us something new about engineering, teamwork, and what it takes to build a winning vehicle.
+							</p>
 						</div>
-						<div className='flex flex-col justify-between gap-4 flex-1'>
-							<div className='flex gap-8'>
-								<div className='flex-1'>
-									<p>
-										Every year, we compete at Formula SAE Electric events against top engineering programs from around the world. The competition tests every aspect of our car through dynamic events like acceleration, autocross, and endurance, plus static events where we defend our design choices to industry judges.
-									</p>
-								</div>
-								<div className='flex-1'>
-									<p>
-										These competitions push us to our limits. Track time reveals what works and what needs improvement. Judge feedback challenges our assumptions. Every event teaches us something new about engineering, teamwork, and what it takes to build a winning vehicle.
-									</p>
-								</div>
-							</div>
-
-							<div className='flex gap-8 min-h-[50%]'>
-								<div className='flex-1'>
-									<img
-										src={Judge}
-										className='w-full h-full object-cover'
-										alt="Judging at Competition"
-										id='home-competition-image'
-									/>
-								</div>
-								<div className='flex-1'>
-									<img
-										src={Run}
-										className='w-full h-full object-cover'
-										alt="Car Driving"
-										id='home-competition-image'
-									/>
-								</div>
-							</div>
-						</div>
-
-						
 					</div>
 
+					<div className='home-competition-strip'>
+						{COMPETITION_STEPS.map((step, i) => (
+							<figure key={step.title} className='home-competition-step'>
+								<img src={step.image} alt={step.alt} />
+								<figcaption>
+									<span>{String(i + 1).padStart(2, '0')}</span>
+									<h3>{step.title}</h3>
+									<p>{step.text}</p>
+								</figcaption>
+							</figure>
+						))}
+					</div>
 				</section>
 
 			<div className='home-end-section'>
