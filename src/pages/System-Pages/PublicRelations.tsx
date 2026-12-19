@@ -1,6 +1,6 @@
 import { PublicRelationsImages } from "../../assets/images/System-Pages";
 
-import { LandingComponent, SubsystemComponent, TableOfContents } from "./SystemComponents";
+import { LandingComponent, SubsystemComponent, TableOfContents, SystemNav } from "./SystemComponents";
 
 const PublicRelations = () => {
   return (
@@ -33,6 +33,7 @@ As a public relations team member, you'll create engaging content that showcases
             images={[PublicRelationsImages.Fundraising.Merch, PublicRelationsImages.Fundraising.Concessions]} 
             layout={4}
         />
+        <SystemNav />
     </div>
   );
 };

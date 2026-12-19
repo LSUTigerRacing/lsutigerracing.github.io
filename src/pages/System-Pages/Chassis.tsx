@@ -2,7 +2,7 @@ import Landing from "../../assets/images/System-Pages/Chassis/Landing.jpg";
 
 import { ChassisImages } from "../../assets/images/System-Pages/index"
 
-import { LandingComponent, SubsystemComponent, TableOfContents } from "./SystemComponents";
+import { LandingComponent, SubsystemComponent, TableOfContents, SystemNav } from "./SystemComponents";
 
 
 
@@ -59,6 +59,7 @@ As a chassis team member, you'll weld tubular space frames that balance rigidity
             images={[ChassisImages.Ergonomics.Sanding, ChassisImages.Ergonomics.Jig]} 
             layout={4}
         />
+        <SystemNav />
     </div>
   );
 };

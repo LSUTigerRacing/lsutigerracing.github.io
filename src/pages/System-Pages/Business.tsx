@@ -1,6 +1,6 @@
 import { BusinessImages } from "../../assets/images/System-Pages";
 
-import { LandingComponent, SubsystemComponent, TableOfContents } from "./SystemComponents";
+import { LandingComponent, SubsystemComponent, TableOfContents, SystemNav } from "./SystemComponents";
 
 const Business = () => {
   return (
@@ -33,6 +33,7 @@ const Business = () => {
             images={[BusinessImages.SponsorRelations.BASF]} 
             layout={7}
         />
+        <SystemNav />
     </div>
   );
 };

@@ -2,7 +2,7 @@ import Landing from "../../assets/images/System-Pages/Powertrain/Landing.jpg";
 
 import { PowertrainImages } from "../../assets/images/System-Pages";
 
-import { LandingComponent, SubsystemComponent, TableOfContents } from "./SystemComponents";
+import { LandingComponent, SubsystemComponent, TableOfContents, SystemNav } from "./SystemComponents";
 
 const Powertrain = () => {
   return (
@@ -49,6 +49,7 @@ const Powertrain = () => {
             images={[PowertrainImages.TractiveSystem.VoltageTaps, PowertrainImages.TractiveSystem.BatteryTopBuild, PowertrainImages.TractiveSystem.Battery]} 
             layout={1}
         />
+        <SystemNav />
     </div>
   );
 };

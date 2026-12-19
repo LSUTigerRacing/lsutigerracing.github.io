@@ -1,6 +1,6 @@
 import { SoftwareImages } from "../../assets/images/System-Pages";
 
-import { LandingComponent, SubsystemComponent, TableOfContents } from "./SystemComponents";
+import { LandingComponent, SubsystemComponent, TableOfContents, SystemNav } from "./SystemComponents";
 
 const Software = () => {
   return (
@@ -42,6 +42,7 @@ const Software = () => {
             images={[SoftwareImages.DAQ.Kyle]} 
             layout={7}
         />
+        <SystemNav />
     </div>
   );
 };
