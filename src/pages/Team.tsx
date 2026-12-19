@@ -1,10 +1,10 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/all';
 
-import { AdminImages, ChassisImages, PowertrainImages, SoftwareImages } from "../assets/images/Team";
+import { TeamPhotos } from "../assets/images/Team";
 
 import SystemChassis from "../assets/images/Team/SystemChassis.jpg";
 import SystemPowertrain from "../assets/images/Team/SystemPowertrain.jpg";
@@ -20,6 +20,13 @@ gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 const Team = () => {
+    const [filter, setFilter] = useState<System | "All">("All");
+    // The system's own lead (e.g. "Chassis Lead") goes first, everyone else keeps BOARD order.
+    const isSystemLead = (m: Member, system: System) => m.roles.some(r => r.system === system && r.title.startsWith(`${system} Lead`));
+    const membersOf = (system: System) => BOARD
+        .filter(m => m.roles.some(r => r.system === system))
+        .sort((a, b) => Number(isSystemLead(b, system)) - Number(isSystemLead(a, system)));
+    const sections = filter === "All" ? SYSTEMS : [filter];
     const landingRef = useRef<HTMLDivElement>(null);
     const tl = useRef<gsap.core.Timeline | null>(null);
 
@@ -94,251 +101,36 @@ const Team = () => {
         </section>
         <div className="purple-line"/>
 
-        {/* admin */}
-        <section className="team-portrait-section">
-
-        <h2>Admin</h2>
-            <div className="team-portrait-container">
-                <Portrait
-                    to="none"
-                    email="uabbas3@lsu.edu"
-                    image={AdminImages.President}
-                    title="President"
-                    name="Urwah Abbas"
-                />
-                <Portrait
-                    to="none"
-                    email="James.Sirois@lsu.edu"
-                    image={AdminImages.VicePresident}
-                    title="Vice President"
-                    name="James Sirois"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/rickyxliang/"
-                    email="rliang4@lsu.edu"
-                    image={AdminImages.PublicRelations}
-                    title="Public Relations"
-                    name="Ricky Liang"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/syphany-guo-3773b82b6/"
-                    email="sguo15@lsu.edu"
-                    image={AdminImages.Treasurer}
-                    title="Treasurer"
-                    name="Octavio Combello-Jaimes"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/tristan-thai/"
-                    email="tthai5@lsu.edu"
-                    image={AdminImages.Captain}
-                    title="Captain"
-                    name="Tristan Thai"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/anthony-terry-rojas-71788b2b2/"
-                    email="aterr36@lsu.edu"
-                    image={AdminImages.Chassis}
-                    title="Chassis Lead"
-                    name="Anthony Terry-Rojas"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/ian-robertson-00199b326/"
-                    email="Ian.Robertson@lsu.edu"
-                    image={AdminImages.Powertrain}
-                    title="Powertrain Lead"
-                    name="Ian Robertson"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/luka-brekalo1/"
-                    email="lbreka1@lsu.edu"
-                    image={AdminImages.Safety}
-                    title="Education & Safety Chair"
-                    name="Jered Perry"
-                />
-                {/* 
-                <Portrait
-                    to="https://www.linkedin.com/in/gareth-oram-02470a22b/"
-                    email="goram1@lsu.edu"
-                    image={AdminImages.Education}
-                    title="Education Chair"
-                    name="Gareth Oram"
-                />
-                <Portrait
-                    to="none"
-                    email="mteruy1@lsu.edu"
-                    image={AdminImages.President}
-                    title="President"
-                    name="Mizuki Teryama"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/urwah-abbas/"
-                    email="uabbas3@lsu.edu"
-                    image={AdminImages.VicePresident}
-                    title="Vice President"
-                    name="Urwah Abbas"
-                />
-                <Portrait
-                    to="none"
-                    email="Thomas.Au@lsu.edu"
-                    image={AdminImages.PublicRelations}
-                    title="Public Relations"
-                    name="Thomas Au"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/syphany-guo-3773b82b6/"
-                    email="sguo15@lsu.edu"
-                    image={AdminImages.Treasurer}
-                    title="Treasurer"
-                    name="Syph Guo"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/gareth-oram-02470a22b/"
-                    email="goram1@lsu.edu"
-                    image={AdminImages.Captain}
-                    title="Captain"
-                    name="Gareth Oram"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/tristan-thai/"
-                    email="tthai5@lsu.edu"
-                    image={AdminImages.Chassis}
-                    title="Chassis Lead"
-                    name="Tristan Thai"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/john-kiritsis/"
-                    email="jkirit1@lsu.edu"
-                    image={AdminImages.Powertrain}
-                    title="Powertrain Lead"
-                    name="Yianni Kiritsis"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/luka-brekalo1/"
-                    email="lbreka1@lsu.edu"
-                    image={AdminImages.Safety}
-                    title="Safety Chair"
-                    name="Luka Brekalo"
-                /> */}
+        <section className="team-board">
+            <div className="team-board-filters">
+                {(["All", ...SYSTEMS] as const).map(option => (
+                    <button
+                        key={option}
+                        aria-pressed={filter === option}
+                        onClick={() => setFilter(option)}
+                    >
+                        {option}
+                        <span>{option === "All" ? BOARD.length : membersOf(option).length}</span>
+                    </button>
+                ))}
+            </div>
+            {/* key re-mounts the sections so tiles replay their entrance on each filter change */}
+            <div key={filter}>
+                {sections.map(system => (
+                    <section key={system} className="team-system">
+                        <div className="team-system-label">
+                            <h3><SystemIcon system={system} />{system}</h3>
+                            <p>{membersOf(system).length} {membersOf(system).length === 1 ? "person" : "people"}</p>
+                        </div>
+                        <div className="team-board-grid">
+                            {membersOf(system).map((member, i) => (
+                                <Portrait key={member.slug} member={member} system={system} index={i} />
+                            ))}
+                        </div>
+                    </section>
+                ))}
             </div>
         </section>
-
-        <div className="purple-line"/>
-
-{/* 
-        <section className="team-portrait-section">
-        <h2>Chassis Leads</h2>
-            <div className="team-portrait-container">
-                <Portrait
-                    to="https://www.linkedin.com/in/nicholas-fortie-987191331/"
-                    email="nforti2@lsu.edu"
-                    image={ChassisImages.Frame}
-                    title="Frame"
-                    name="Nick Fortie"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/robert-gruse-892a59309/"
-                    email="rgruse1@lsu.edu"
-                    image={ChassisImages.Aerodynamics}
-                    title="Aerodynamics"
-                    name="Robert Gruse"
-                />
-                <Portrait
-                    to="/team/member1"
-                    email="James.Sirois@lsu.edu"
-                    image={ChassisImages.Suspension}
-                    title="Suspension"
-                    name="James Sirois"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/anthony-terry-rojas-71788b2b2/"
-                    email="aterr36@lsu.edu"
-                    image={ChassisImages.Brakes}
-                    title="Brakes"
-                    name="Anthony Terry-Rojas"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/urwah-abbas/"
-                    email="uabbas3@lsu.edu"
-                    image={ChassisImages.Ergonomics}
-                    title="Ergonomics"
-                    name="Urwah Abbas"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/gareth-oram-02470a22b/"
-                    email="goram1@lsu.edu"
-                    image={ChassisImages.Drivetrain}
-                    title="Drivetrain"
-                    name="Gareth Oram"
-                />
-            </div>
-        </section>
-
-        <div className="purple-line"/>
-
-        <section className="team-portrait-section">
-        <h2>Powertrain Leads</h2>
-            <div className="team-portrait-container">
-                <Portrait
-                    to="https://www.linkedin.com/in/emiliano-owsley-8660752ba/"
-                    email="Emiliano.Owsley@lsu.edu"
-                    image={PowertrainImages.Electronics}
-                    title="Electronics"
-                    name="Emiliano Owsley"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/gareth-oram-02470a22b/"
-                    email="goram1@lsu.edu"
-                    image={PowertrainImages.Battery}
-                    title="Battery"
-                    name="Gareth Oram"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/sammy-ziegler/"
-                    email="sziegl6@lsu.edu"
-                    image={PowertrainImages.LowVoltage}
-                    title="Low Voltage"
-                    name="Sammy Ziegler"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/luka-brekalo1/"
-                    email="lbreka1@lsu.edu"
-                    image={PowertrainImages.TractiveSystem}
-                    title="Tractive System"
-                    name="Luka Brekalo"
-                />
-            </div>
-        </section>
-        <div className="purple-line"/>
-
-
-        <section className="team-portrait-section">
-        <h2>Software Leads</h2>
-            <div className="team-portrait-container">
-                <Portrait
-                    to="https://www.linkedin.com/in/rickyxliang/"
-                    email="rliang4@lsu.edu"
-                    image={SoftwareImages.AppDev}
-                    title="Software Lead
-                    App Development"
-                    name="Ricky Liang"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/alex-bui-707b90355/"
-                    email="abui34@lsu.edu"
-                    image={SoftwareImages.Embedded}
-                    title="Embedded Controls"
-                    name="Alex Bui"
-                />
-                <Portrait
-                    to="https://www.linkedin.com/in/brandon-randle-link/"
-                    email="Brandon.Randle1@lsu.edu"
-                    image={SoftwareImages.DAQ}
-                    title="Data Analysis"
-                    name="Brandon Randle"
-                />
-            </div>
-        </section>
- */}
     </div>
   );
 };
@@ -370,50 +162,106 @@ const Redirect = ( props: { to: any; image: any; title: any; description: any; }
     )
 }
 
-// use "none" as an input to disable hover
-const Portrait = ( props: { to: any; email: any; image: any; title: any; name: any; } ) => {
-    const {
-        to,
-        email,
-        image,
-        title,
-        name
-    } = props;
+const SYSTEMS = ["Admin", "Chassis", "Powertrain", "Business & PR"] as const;
+type System = typeof SYSTEMS[number];
+
+// Line icons drawn on a 24x24 grid (gear and bolt adapted from Lucide, ISC licence).
+const SYSTEM_ICONS: Record<System, JSX.Element> = {
+    "Admin": <><path d="M4 22V4" /><path d="M4 4h14l-3 4.5L18 13H4" /></>,
+    "Chassis": <><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></>,
+    "Powertrain": <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />,
+    "Business & PR": <><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></>,
+};
+
+const SystemIcon = ({ system }: { system: System }) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {SYSTEM_ICONS[system]}
+    </svg>
+)
+
+type Member = {
+    name: string;
+    slug: string;      // photo file name in assets/images/Team/2027
+    roles: { title: string; system: System }[];
+    major: string;
+    email?: string;
+    linkedin?: string;
+};
+
+// 2026-27 board. One entry per person; someone in two systems lists both roles and shows up in both sections.
+const BOARD: Member[] = [
+    { name: "Urwah Abbas", slug: "urwah-abbas", major: "Biological Engineering '28", email: "uabbas3@lsu.edu", linkedin: "https://www.linkedin.com/in/urwah-abbas/",
+        roles: [{ title: "President", system: "Admin" }, { title: "Driver Interface Lead", system: "Chassis" }] },
+    { name: "James Sirois", slug: "james-sirois", major: "Mechanical Engineering '27", email: "James.Sirois@lsu.edu",
+        roles: [{ title: "Vice President", system: "Admin" }] },
+    { name: "Anthony Terry-Rojas", slug: "anthony-terry-rojas", major: "Mechanical Engineering '28", email: "aterr36@lsu.edu", linkedin: "https://www.linkedin.com/in/anthony-terry-rojas-71788b2b2/",
+        roles: [{ title: "Captain", system: "Admin" }] },
+    { name: "Jered Perry", slug: "jered-perry", major: "Mechanical Engineering '27",
+        roles: [{ title: "Education Chair & Safety Lead", system: "Admin" }] },
+
+    { name: "Ian Robertson", slug: "ian-robertson", major: "Mechanical Engineering '29", email: "Ian.Robertson@lsu.edu", linkedin: "https://www.linkedin.com/in/ian-robertson-00199b326/",
+        roles: [{ title: "Powertrain Lead", system: "Powertrain" }] },
+    { name: "Yianni Kiritsis", slug: "yianni-kiritsis", major: "Electrical Engineering '29", email: "jkirit1@lsu.edu", linkedin: "https://www.linkedin.com/in/john-kiritsis/",
+        roles: [{ title: "Tractive System Lead", system: "Powertrain" }] },
+    { name: "Aiden Rosson", slug: "aiden-rosson", major: "Mechanical Engineering '29",
+        roles: [{ title: "Battery Lead", system: "Powertrain" }] },
+    { name: "Asija Brekalo", slug: "asija-brekalo", major: "Electrical Engineering '28",
+        roles: [{ title: "Grounded Low Voltage Lead", system: "Powertrain" }] },
+    { name: "Emiliano Owsley", slug: "emiliano-owsley", major: "Electrical Engineering '29", email: "Emiliano.Owsley@lsu.edu", linkedin: "https://www.linkedin.com/in/emiliano-owsley-8660752ba/",
+        roles: [{ title: "Electronics Lead", system: "Powertrain" }] },
+    { name: "Thomas Au", slug: "thomas-au", major: "Electrical Engineering '29", email: "Thomas.Au@lsu.edu",
+        roles: [{ title: "Electronics Co-Lead", system: "Powertrain" }] },
+    { name: "Andi Jane Smith", slug: "andi-jane-smith", major: "Mechanical Engineering '29",
+        roles: [{ title: "Cooling Lead", system: "Powertrain" }] },
+    { name: "Alex Bui", slug: "alex-bui", major: "Computer Science '28", email: "abui34@lsu.edu", linkedin: "https://www.linkedin.com/in/alex-bui-707b90355/",
+        roles: [{ title: "Embedded Software Lead", system: "Powertrain" }] },
+
+    { name: "Tristan Thai", slug: "tristan-thai", major: "Mechanical Engineering '28", email: "tthai5@lsu.edu", linkedin: "https://www.linkedin.com/in/tristan-thai/",
+        roles: [{ title: "Chassis Lead & Suspension Lead", system: "Chassis" }] },
+    { name: "Nick Fortie", slug: "nick-fortie", major: "Mechanical Engineering '29", email: "nforti2@lsu.edu", linkedin: "https://www.linkedin.com/in/nicholas-fortie-987191331/",
+        roles: [{ title: "Frame Lead", system: "Chassis" }] },
+    { name: "Robert Gruse", slug: "robert-gruse", major: "Mechanical Engineering '27", email: "rgruse1@lsu.edu", linkedin: "https://www.linkedin.com/in/robert-gruse-892a59309/",
+        roles: [{ title: "Aerodynamics Lead", system: "Chassis" }] },
+    { name: "Ryan Benn", slug: "ryan-benn", major: "Mechanical Engineering '28",
+        roles: [{ title: "Drivetrain Lead", system: "Chassis" }] },
+
+    { name: "Octavio Combellas-Jaimes", slug: "octavio-combellas-jaimes", major: "Mechanical Engineering '29",
+        roles: [{ title: "Treasurer", system: "Business & PR" }] },
+    { name: "Ricky Liang", slug: "ricky-liang", major: "Computer Science '27", email: "rliang4@lsu.edu", linkedin: "https://www.linkedin.com/in/rickyxliang/",
+        roles: [{ title: "Public Relations Lead", system: "Business & PR" }] },
+    { name: "Chris Floberg", slug: "chris-floberg", major: "Coastal Meteorology '30",
+        roles: [{ title: "Media Lead", system: "Business & PR" }] },
+];
+
+// Shows only the roles for the section it sits in (Urwah is President in Admin, Driver Interface Lead in Chassis).
+const Portrait = ({ member, system, index }: { member: Member; system: System; index: number }) => {
+    const { name, slug, major, email, linkedin } = member;
+    const roles = member.roles.filter(r => r.system === system);
     return (
-        <div className='portrait'>
-            <img
-                src={image}
-                alt={title}
-                className="portrait-image"
-                fetchPriority="high"
-            />
-            <div className="portrait-lining">
-                <div className="portrait-content">
-                    <p>{name}</p>
-                    <h3 className="whitespace-pre-line">{title}</h3>
-                </div>
-            </div>
-            <div className="portrait-contact">
-                <div className="portrait-contact-content">
-                    <h3>Contact</h3>
-                    <div className="flex flex-row gap-2">
-                        <a className={`${email === "none" ? 'hidden' : ''}`} href={`mailto:${email}`} target="_blank">
-                            <img 
-                                src={Mail}
-                                alt="Mail Icon"
-                            />
-                        </a>
-                        <a className={`${to === "none" ? 'hidden' : ''}`} href={to} target="_blank">
-                            <img 
-                                src={Linkedin}
-                                alt="Linkedin Icon"
-                            />
-                        </a>
-                    </div>
+        <article className="portrait" style={{ "--i": index } as React.CSSProperties}>
+            <img src={TeamPhotos[slug]} alt={name} className="portrait-image" loading="lazy" />
+            <div className="portrait-lining" />
 
+            {(email || linkedin) && (
+                <div className="portrait-links">
+                    {email && (
+                        <a href={`mailto:${email}`} aria-label={`Email ${name}`}>
+                            <img src={Mail} alt="" />
+                        </a>
+                    )}
+                    {linkedin && (
+                        <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`}>
+                            <img src={Linkedin} alt="" />
+                        </a>
+                    )}
                 </div>
-            </div>
+            )}
 
-        </div>
+            <div className="portrait-content">
+                <h3>{name}</h3>
+                {roles.map(r => <p key={r.title} className="portrait-title">{r.title}</p>)}
+                <p className="portrait-major">{major}</p>
+            </div>
+        </article>
     )
 }
