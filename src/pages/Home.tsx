@@ -8,9 +8,9 @@ import { Link } from 'react-router-dom';
 import Landing from "../assets/images/Home/Landing.jpg";
 import Hero from "../assets/images/Home/Hero.jpg";
 
-import About from "../assets/images/Home/About.jpg";
-import Join from "../assets/images/Home/Join.jpg";
-import Sponsor from "../assets/images/Home/Sponsor.jpg";
+import TeamPhoto from "../assets/images/Home/Join.jpg";
+import CarsPhoto from "../assets/images/Home/Sponsor.jpg";
+import SystemsPhoto from "../assets/images/Team/SystemPowertrain.jpg";
 
 // Carousel
 import Tilt from "../assets/images/Home/Carousel/Tilt.jpg"
@@ -30,6 +30,13 @@ import Solidworks from "../assets/images/Home/Sponsor-Icons/Solidworks.png"
 import { useState } from 'react';
 
 gsap.registerPlugin(useGSAP);
+
+// "Explore" cards: the pages the Sponsor/Join blocks at the bottom don't already cover.
+const EXPLORE_LINKS = [
+	{ to: "/team", image: TeamPhoto, title: "Meet the team", text: "The engineers, managers, and builders behind this year's car." },
+	{ to: "/cars", image: CarsPhoto, title: "Our cars", text: "Every car we've raced, from our combustion years to today's electric builds." },
+	{ to: "/join", image: SystemsPhoto, title: "Find your system", text: "Chassis, powertrain, software, business, or PR: see where you'd fit." },
+];
 
 // The competition section's photo strip, in the order a competition runs.
 const COMPETITION_STEPS = [
@@ -190,24 +197,21 @@ const Home = () => {
 			<div className="purple-line mb-[5rem]"/>
 
 			<section className="home-redirect-section">
-				<Redirect
-					to="/about"
-					image={About}
-					title="About Us"
-					description="We started as a curriculum-integrated program. Now, we grow as our own independent team. Learn more about our history behind TigerRacing."
-				/>
-				<Redirect
-					to="/join"
-					image={Join}
-					title="Join Us"
-					description="Be part of something bigger. Whether you're designing battery systems or managing the build schedule, there's a place for you on our team."
-				/>
-				<Redirect
-					to="/cars"
-					image={Sponsor}
-					title="Sponsor Us"
-					description="Help us push the boundaries of electric vehicle technology. Your support fuels innovation and gives students real-world engineering experience."
-				/>
+				<h3 className="home-redirect-label">Explore TigerRacing</h3>
+				<div className="home-redirect-grid">
+					{EXPLORE_LINKS.map(link => (
+						<Link key={link.to} to={link.to} className="home-redirect">
+							<div className="home-redirect-img-container">
+								<img src={link.image} alt="" />
+							</div>
+							<div className="home-redirect-title">
+								<h3>{link.title}</h3>
+								<span aria-hidden="true">→</span>
+							</div>
+							<p>{link.text}</p>
+						</Link>
+					))}
+				</div>
 			</section>
 			<div className="flex-center relative w-screen overflow-hidden home-white-section-hero">
 				{/* Background Image */}
@@ -296,26 +300,3 @@ const Home = () => {
 };
 
 export default Home;
-
-const Redirect = ( props: { to: any; image: any; title: any; description: any; } ) => {
-    const {
-        to,
-        image,
-        title,
-        description
-    } = props;
-    return (
-        <div className="home-redirect">
-            <h3>{title}</h3>
-			<Link to={to}>
-				<div className="home-redirect-img-container">
-					<img
-						src={image}
-						alt={title}
-					/>
-				</div>
-			</Link>
-            <p>{description}</p>
-        </div>
-    )
-}
