@@ -77,7 +77,7 @@ export const Navbar = () => {
                     </div>
 
                     <div className="flex flex-row gap-4">
-                        <a className="navbar-vis navbar-yellow-button"
+                        <a className="navbar-vis navbar-outline-button"
                             href="https://shop.formulalsu.org"
                             target="_blank">
                             <h4>Shop</h4>
@@ -146,7 +146,7 @@ export const Navbar = () => {
                     </div>
  
                     <div className={`${menuOpen ? "" : "hidden" } flex justify-between`}>
-                        <a className="navmenu-vis navbar-yellow-button"
+                        <a className="navmenu-vis navbar-outline-button"
                             href="https://shop.formulalsu.org"
                             target="_blank"
                         >
