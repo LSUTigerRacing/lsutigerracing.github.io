@@ -74,6 +74,9 @@ export const Navbar = () => {
                         <Link to="/sponsor">
                             <h4>Sponsors</h4>
                         </Link>
+                        <a href="https://shop.formulalsu.org" target="_blank">
+                            <h4>Shop</h4>
+                        </a>
                     </div>
 
                     <div className="flex flex-row gap-4">
@@ -121,6 +124,9 @@ export const Navbar = () => {
                         >
                             <h3 className='text-[1.2rem]! max-[475px]:text-[1.5rem]!'>Sponsors</h3>
                         </Link>
+                        <a href="https://shop.formulalsu.org" target="_blank">
+                            <h3 className='text-[1.2rem]! max-[475px]:text-[1.5rem]!'>Shop</h3>
+                        </a>
                     </div>
 
                     <div className={`${menuOpen ? "" : "hidden" } pt-2 pb-8`}>

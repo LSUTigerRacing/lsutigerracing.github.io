@@ -1535,6 +1535,7 @@ html {
     flex-direction: row;
     justify-content: space-between;
     gap: 1rem;
+    white-space: nowrap;
 }
 
 .navbar-logo {
