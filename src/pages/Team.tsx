@@ -2,21 +2,19 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/all';
 
 import { TeamPhotos } from "../assets/images/Team";
 
 import SystemChassis from "../assets/images/Team/SystemChassis.jpg";
-import SystemPowertrain from "../assets/images/Team/SystemPowertrain.jpg";
+import SystemPowertrain from "../assets/images/Team/SystemPowertrain.webp";
 import SystemBusiness from "../assets/images/Team/SystemBusiness.jpg";
-import SystemPublicRelations from "../assets/images/Team/SystemPublicRelations.jpg";
+import SystemPublicRelations from "../assets/images/Team/SystemPublicRelations.webp";
 import SystemSoftware from "../assets/images/Team/SystemSoftware.jpg";
 
 
 import Linkedin from "../assets/images/General/icons/linkedin.png"
 import Mail from "../assets/images/General/icons/mail.png"
 gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(ScrollTrigger);
 
 const Team = () => {
     const [filter, setFilter] = useState<System | "All">("All");
@@ -27,10 +25,9 @@ const Team = () => {
         .sort((a, b) => Number(isSystemLead(b, system)) - Number(isSystemLead(a, system)));
     const sections = filter === "All" ? SYSTEMS : [filter];
     const landingRef = useRef<HTMLDivElement>(null);
-    const tl = useRef<gsap.core.Timeline | null>(null);
 
 	useGSAP(() => {
-        tl.current = gsap
+        gsap
             .timeline()
             .from("#team-landing-text", {
                 opacity: 0,
@@ -153,7 +150,7 @@ const SYSTEMS = ["Admin", "Chassis", "Powertrain", "Business & PR"] as const;
 type System = typeof SYSTEMS[number];
 
 // Line icons drawn on a 24x24 grid (gear and bolt adapted from Lucide, ISC licence).
-const SYSTEM_ICONS: Record<System, JSX.Element> = {
+const SYSTEM_ICONS: Record<System, React.ReactNode> = {
     "Admin": <><path d="M4 22V4" /><path d="M4 4h14l-3 4.5L18 13H4" /></>,
     "Chassis": <><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></>,
     "Powertrain": <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />,

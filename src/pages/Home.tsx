@@ -1,33 +1,31 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/all';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { horizontalLoop } from '../helpers/horizontalLoop';
 
 import { Link } from 'react-router-dom';
 
-import Landing from "../assets/images/Home/Landing.jpg";
+import Landing from "../assets/images/Home/Landing.webp";
 import Hero from "../assets/images/Home/Hero.jpg";
 
 import TeamPhoto from "../assets/images/Home/Join.jpg";
 import CarsPhoto from "../assets/images/Home/Sponsor.jpg";
-import SystemsPhoto from "../assets/images/Team/SystemPowertrain.jpg";
+import SystemsPhoto from "../assets/images/Team/SystemPowertrain.webp";
 
 // Carousel
-import Tilt from "../assets/images/Home/Carousel/Tilt.jpg"
-import Judge from "../assets/images/Home/Carousel/Judge.jpg"
-import Run from "../assets/images/Home/Carousel/Run.jpg"
+import Tilt from "../assets/images/Home/Carousel/Tilt.webp"
+import Judge from "../assets/images/Home/Carousel/Judge.webp"
+import Run from "../assets/images/Home/Carousel/Run.webp"
 
 // Sponsors
-import BASF from "../assets/images/Home/Sponsor-Icons/BASF.png"
+import BASF from "../assets/images/Home/Sponsor-Icons/BASF.webp"
 import Ecotron from "../assets/images/Home/Sponsor-Icons/Ecotron.png"
-import Exxon from "../assets/images/Home/Sponsor-Icons/Exxon.png"
-import Haas from "../assets/images/Home/Sponsor-Icons/Haas.png"
-import Hoosier from "../assets/images/Home/Sponsor-Icons/Hoosier.png"
-import Kenesto from "../assets/images/Home/Sponsor-Icons/Kenesto.png"
-import LSUEngineering from "../assets/images/Home/Sponsor-Icons/LSUEngineering.png"
-import Siemens from "../assets/images/Home/Sponsor-Icons/Siemens.png"
-import Solidworks from "../assets/images/Home/Sponsor-Icons/Solidworks.png"
-import { useState } from 'react';
+import Exxon from "../assets/images/Home/Sponsor-Icons/Exxon.webp"
+import Haas from "../assets/images/Home/Sponsor-Icons/Haas.webp"
+import Hoosier from "../assets/images/Home/Sponsor-Icons/Hoosier.webp"
+import Kenesto from "../assets/images/Home/Sponsor-Icons/Kenesto.webp"
+import LSUEngineering from "../assets/images/Home/Sponsor-Icons/LSUEngineering.webp"
+import Solidworks from "../assets/images/Home/Sponsor-Icons/Solidworks.webp"
 
 gsap.registerPlugin(useGSAP);
 
@@ -67,14 +65,7 @@ const Home = () => {
 		})
         const logos = gsap.utils.toArray<HTMLElement>('.sponsor-logo');
 
-		const loop = horizontalLoop(logos, {
-			repeat: -1,
-			speed: 1,
-			paused: false,
-			dragToScroll: true,
-			invalidateOnRefresh: true,
-			paddingRight: 45
-		});
+		horizontalLoop(logos, { speed: 1, paddingRight: 45 });
 
 		// Parallax: the photo is taller than its frame and drifts slower than the page.
 		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -111,7 +102,7 @@ const Home = () => {
 		<div className="background">
 			<div className="flex-center relative w-screen h-screen overflow-hidden">
 				{/* Background Image */}
-				{/* WARNING: discord embed of this website relies on this image; if you change this image out in the future, make sure to update index.html too. */}
+				{/* If you change this image, also update its preload in index.html and the copy link previews use, public/social-preview.jpg. */}
 				<img
 					src={Landing}
 					alt="Racing car"
@@ -219,6 +210,7 @@ const Home = () => {
 					src={Hero}
 					alt="Racing car"
 					className="home-white-section-hero-img"
+					loading="lazy"
 				/>
 				
 				{/* Gradient Overlay */}
@@ -257,7 +249,7 @@ const Home = () => {
 					<div className='home-competition-strip'>
 						{COMPETITION_STEPS.map((step, i) => (
 							<figure key={step.title} className='home-competition-step'>
-								<img src={step.image} alt={step.alt} />
+								<img src={step.image} alt={step.alt} loading="lazy" />
 								<figcaption>
 									<span>{String(i + 1).padStart(2, '0')}</span>
 									<h3>{step.title}</h3>

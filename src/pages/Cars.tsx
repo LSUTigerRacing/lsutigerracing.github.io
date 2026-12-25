@@ -1,15 +1,15 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { revealUp } from '../helpers/revealUp';
-import { ScrollTrigger } from 'gsap/all';
 
 import { Link, useNavigate } from "react-router-dom";
 import { EVImages, ICImages, PreClubImages, LandingICImages } from "../assets/images/Cars";
 
+import { carsData } from "./carData";
+
 import DownArrow from "../assets/images/General/down-arrow.png"
 
 gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(ScrollTrigger);
 
 
 const Cars = () => {
@@ -246,6 +246,7 @@ const CarBox = ( props: { name: string, year: string, type: string, image: strin
 		if (reduceMotion || newTab) return; // plain link
 
 		e.preventDefault();
+		new Image().src = carsData[year].landingPhoto ?? image; // start loading the car page's photo while the card grows
 		const box = e.currentTarget.getBoundingClientRect();
 		const copy = document.createElement("img");
 		copy.src = image;
@@ -261,7 +262,7 @@ const CarBox = ( props: { name: string, year: string, type: string, image: strin
 
     return (
         <Link to={to} onClick={openCar} className="car-box">
-			<img src={image} alt={`${year} car`} />
+			<img src={image} alt={`${year} car`} loading="lazy" />
 			<div className="car-info">
 				<div>
 					{/* pre-club cars have no name, so the year becomes the title */}
