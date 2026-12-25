@@ -74,17 +74,13 @@ export const Navbar = () => {
                         <Link to="/sponsor">
                             <h4>Sponsors</h4>
                         </Link>
-                        <a href="https://shop.formulalsu.org" target="_blank">
-                            <h4>Shop</h4>
-                        </a>
                     </div>
 
                     <div className="flex flex-row gap-4">
-                        <a className="navbar-vis text-(--standard-purple) border-1 border-[var(--standard-purple)] rounded-4xl px-4 py-[0.38rem] ml-4"
-                            href={'https://app.formulalsu.org'}
-                            target='_blank'
-                        >
-                            <h4>Login</h4>
+                        <a className="navbar-vis navbar-yellow-button"
+                            href="https://shop.formulalsu.org"
+                            target="_blank">
+                            <h4>Shop</h4>
                         </a>
                         <a className="navbar-vis navbar-purple-button" 
                             href={`mailto:FormulaLSU@gmail.com`} 
@@ -124,9 +120,6 @@ export const Navbar = () => {
                         >
                             <h3 className='text-[1.2rem]! max-[475px]:text-[1.5rem]!'>Sponsors</h3>
                         </Link>
-                        <a href="https://shop.formulalsu.org" target="_blank">
-                            <h3 className='text-[1.2rem]! max-[475px]:text-[1.5rem]!'>Shop</h3>
-                        </a>
                     </div>
 
                     <div className={`${menuOpen ? "" : "hidden" } pt-2 pb-8`}>
@@ -153,11 +146,11 @@ export const Navbar = () => {
                     </div>
  
                     <div className={`${menuOpen ? "" : "hidden" } flex justify-between`}>
-                        <a className="navmenu-vis text-(--standard-purple) border-1 border-[var(--standard-purple)] rounded-4xl px-6 py-2"
-                            href={'https://app.formulalsu.org'}
-                            target='_blank'
+                        <a className="navmenu-vis navbar-yellow-button"
+                            href="https://shop.formulalsu.org"
+                            target="_blank"
                         >
-                            <h4 className='text-[1.1rem]! max-[475px]:text-[1.4rem]!'>Login</h4>
+                            <h4 className='text-[1.1rem]! max-[475px]:text-[1.4rem]!'>Shop</h4>
                         </a>
                         <a className="navmenu-vis navbar-purple-button"
                             href={`mailto:FormulaLSU@gmail.com`} 

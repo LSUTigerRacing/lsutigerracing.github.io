@@ -1487,7 +1487,7 @@ html {
 
 @media (max-width: 1024px) {
     .navbar {
-        width: 600px;
+        width: 680px;
     }
 }
 
@@ -1566,6 +1566,15 @@ html {
 .navbar-purple-button {
     color: white;
     background-color: var(--standard-purple);
+}
+
+.navbar-yellow-button {
+    color: var(--standard-purple);
+    background-color: var(--standard-yellow);
+}
+
+.navbar-purple-button,
+.navbar-yellow-button {
     border-radius: 80px;
 
     display: flex;
@@ -1580,7 +1589,8 @@ html {
 }
 
 @media (max-width: 475px) {
-    .navbar-purple-button {
+    .navbar-purple-button,
+    .navbar-yellow-button {
         padding-inline: 1.5rem;
     }
 }

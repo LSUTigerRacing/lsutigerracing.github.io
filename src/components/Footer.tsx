@@ -23,9 +23,6 @@ export const Footer = () => {
                             <Link to="/">
                                 <h2>Home</h2>
                             </Link>
-                            <Link to="/about">
-                                <h2>About</h2>
-                            </Link>
                             <Link to="/team">
                                 <h2>Team</h2>
                             </Link>
@@ -35,9 +32,12 @@ export const Footer = () => {
                             <Link to="/join">
                                 <h2>Join Us</h2>
                             </Link>
-                            <Link to="/sponsors">
+                            <Link to="/sponsor">
                                 <h2>Sponsors</h2>
                             </Link>
+                            <a href="https://app.formulalsu.org" target="_blank" className="text-[#F5F0F6] underline py-2">
+                                <p>Member Login</p>
+                            </a>
                         </div>
                     
                     </section>
