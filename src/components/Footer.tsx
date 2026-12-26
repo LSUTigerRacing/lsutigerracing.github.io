@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
-import FooterFlair from "../assets/images/Footer_Flair.png"
-import Logo from "../assets/images/General/tigerracing-logo-white.png"
+import FooterFlair from "../assets/images/Footer_Flair.webp"
+import Logo from "../assets/images/General/tigerracing-logo-white.webp"
 
 export const Footer = () => {
     return (
@@ -72,7 +72,7 @@ export const Footer = () => {
                     className="footer-logo"
                 />
                 <div className="footer-address">
-                    <h3>Patrick F. Taylor Hall, S Quad Dr 3261, 3304, Baton Rouge, LA </h3>
+                    <h3>Patrick F. Taylor Hall, S Quad Dr 3261, 3304, Baton Rouge, LA&nbsp;</h3>
                 </div>
    
             </div>

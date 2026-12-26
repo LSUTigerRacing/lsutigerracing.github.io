@@ -162,7 +162,7 @@ const CarPage = () => {
 						<div className={year === "2014" ? "car-page-2014-team" : "car-page-2015-team"}>
 							{leads.map((lead) => (
 								<div key={`${lead.role}-${lead.name}`} className="w-full h-fit">
-									<img src={lead.image} alt={`${lead.name}'s Portrait`} className="w-full h-full object-cover" loading="lazy" />
+									<img src={lead.image ?? undefined} alt={`${lead.name}'s Portrait`} className="w-full h-full object-cover" loading="lazy" />
 									<h3 className="text-[1.3rem] text-center">{lead.name}{lead.role ? "," : ""} {lead.role}</h3>
 								</div>
 							))}

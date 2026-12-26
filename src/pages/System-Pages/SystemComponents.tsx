@@ -1,7 +1,6 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { revealUp } from '../../helpers/revealUp';
-import { ScrollTrigger } from 'gsap/all';
 
 import { Link, useLocation } from "react-router-dom";
 
@@ -9,7 +8,6 @@ import DownArrow from "../../assets/images/General/down-arrow.png"
 import { ChassisImages, PowertrainImages, BusinessImages, PublicRelationsImages, SoftwareImages } from "../../assets/images/System-Pages";
 
 gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(ScrollTrigger);
 
 
 const LandingComponent = ( props: { name: string; blurb: string; image: string } ) => {

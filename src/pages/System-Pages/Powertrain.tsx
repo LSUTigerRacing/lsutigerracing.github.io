@@ -1,4 +1,4 @@
-import Landing from "../../assets/images/System-Pages/Powertrain/Landing.jpg";
+import Landing from "../../assets/images/System-Pages/Powertrain/Landing.webp";
 
 import { PowertrainImages } from "../../assets/images/System-Pages";
 

@@ -1,18 +1,14 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { revealUp } from '../helpers/revealUp';
-import { ScrollTrigger } from 'gsap/all';
 
-import Landing from "../assets/images/Sponsor/Landing.png";
-import WhyPartner from "../assets/images/Sponsor/WhyPartner.png";
+import Landing from "../assets/images/Sponsor/Landing.webp";
 
-// import SponsorshipPacket from "../assets/documents/Sponsorship-Packet-25-26.pdf"
 import SponsorshipPacket from "../assets/documents/LSU_FSAE_Sponsorship_Packet_2027.pdf"
 
 import { SponsorIcons } from '../assets/images/Sponsor/Icons';
 
 gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(ScrollTrigger);
 
 const Sponsor = () => {
     useGSAP(() => {
@@ -44,7 +40,7 @@ const Sponsor = () => {
                 <p id="landing-blurb">
                     The LSU TigerRacing team sincerely thanks all of our generous sponsors. We could not build our electric vehicles, maintain our combustion cars, and thrive as one of LSU's premiere engineering organizations without the help of our sponsors. 
                     <br/> <br/> 
-                    If you are interested in becoming a TigerRacing sponsor, please look at our sponsorship packet linked below and contact our team at <strong>FormulaLSU@gmail.com</strong>.
+                    If you are interested in becoming a TigerRacing&nbsp;sponsor, please look at our sponsorship packet linked below and contact our team at <strong>FormulaLSU@gmail.com</strong>.
                     <br/> <br/>
                     Your support makes a real difference to our team.
                 </p>

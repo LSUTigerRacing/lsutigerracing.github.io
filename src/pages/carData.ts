@@ -1,10 +1,10 @@
-import { EVImages, ICImages, PreClubImages, LandingEVImages, LandingICImages } from "../assets/images/Cars";
+import { EVImages, ICImages, PreClubImages, LandingICImages } from "../assets/images/Cars";
 import { OldTeamImages, Team2014, Team2015 } from "../assets/images/Team/OldTeamPhotos";
 
 interface TeamLead {
     role: string;
     name: string;
-    image?: any;
+    image?: string | null;
 }
 
 interface CarData {

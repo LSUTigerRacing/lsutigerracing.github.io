@@ -2,14 +2,12 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/all';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { horizontalLoop } from "../helpers/horizontalLoop";
 
-import { SEO } from "../components/SEO.tsx"
-
-import Collage_1 from "../assets/images/Join/Collage_1.png";
-import Collage_2 from "../assets/images/Join/Collage_2.png";
-import Collage_3 from "../assets/images/Join/Collage_3.png";
+import Collage_1 from "../assets/images/Join/Collage_1.webp";
+import Collage_2 from "../assets/images/Join/Collage_2.webp";
+import Collage_3 from "../assets/images/Join/Collage_3.webp";
 
 import { CollageLoop } from "../assets/images/Join";
 
@@ -20,10 +18,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Join = () => {
     const landingRef = useRef<HTMLDivElement>(null);
-    const tl = useRef<gsap.core.Timeline | null>(null);
 
     useGSAP(() => {
-        tl.current = gsap
+        gsap
             .timeline()
             .from("#join-landing-phrase", {
                 opacity: 0,
@@ -54,14 +51,7 @@ const Join = () => {
 
         const logos = gsap.utils.toArray<HTMLElement>('.join-loop-img');
 
-		const loop = horizontalLoop(logos, {
-			repeat: -1,
-			speed: 0.8,
-			paused: false,
-			dragToScroll: true,
-			invalidateOnRefresh: true,
-			paddingRight: 30
-		});
+		horizontalLoop(logos, { speed: 0.8, paddingRight: 30 });
         
         gsap.from(".join-systems-box", {
             opacity: 0,
@@ -79,12 +69,6 @@ const Join = () => {
 
   return (
     <div className="w-full background text-black! bg-white!">
-        {/* <SEO
-            title="TigerRacing | Join Us"
-            description="We welcome LSU students of all majors and experience levels who share our passion for pushing the boundaries of electric vehicle technology. Whether you're a freshman with zero experience or a senior looking to apply your knowledge, there's a place for you on our team."
-            url="https://www.formulalsu.org/join"
-        /> */}
-
         <section className="purple-landing flex-col! justify-normal! gap-8" ref={landingRef}>
             <div className="max-w-[80%] max-[475px]:max-w-[var(--default-width)] text-center mx-auto" id="join-landing-phrase">
                 <h2>Join one of LSU’s oldest and largest engineering organizations.</h2>

@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/TigerRacing.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- the two fonts every page shows first; without this they only start loading after the CSS -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-v20-latin/manrope-v20-latin-700.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-v17-latin/sora-v17-latin-regular.woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TigerRacing Formula SAE</title>
     <meta name="description" content="TigerRacing is LSU's Formula SAE team, a group of 30+ students with the goal of designing, manufacturing, and racing a Formula SAE car every year. Made up of undergraduate students across 8+ disciplines, the team builds an electric racecar each season for the FORMULA SAE Electric competition.">
@@ -14,11 +17,14 @@
     <meta property="og:url" content="https://www.formulalsu.org/">
     <meta property="og:title" content="TigerRacing Formula SAE">
     <meta property="og:description" content="TigerRacing is LSU's Formula SAE team, a group of 30+ students with the goal of designing, manufacturing, and racing a Formula SAE car every year. Made up of undergraduate students across 8+ disciplines, the team builds an electric racecar each season for the FORMULA SAE Electric competition.">
-    <meta property="og:image" content="https://www.formulalsu.org/assets/Landing-BvXgL6IR.jpg"> 
-	<!-- warning about image; this image is just the landing page image; if you change landing page you must change this too. -->
+    <meta property="og:image" content="https://www.formulalsu.org/social-preview.jpg">
+	<!-- a copy of the landing photo in public/, where the file name never changes (files in src/assets get a new hash in their name when edited) -->
 
     <meta name="theme-color" content="#510087">
 
+
+    <!-- landing photo; the script below turns this into a preload, but only when the visit starts on the home page -->
+    <link id="home-photo" as="image" fetchpriority="high" href="/src/assets/images/Home/Landing.webp" />
 
     <!-- script below needed for browserrouter -->
     <script>
@@ -28,6 +34,7 @@
           sessionStorage.removeItem('path');
           history.replaceState(null, '', path);
         }
+        if (location.pathname === '/') document.getElementById('home-photo').rel = 'preload';
       })();
     </script>
   </head>
