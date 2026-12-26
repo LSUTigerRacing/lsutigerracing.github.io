@@ -6,7 +6,7 @@ import Landing from "../assets/images/Sponsor/Landing.webp";
 
 import SponsorshipPacket from "../assets/documents/LSU_FSAE_Sponsorship_Packet_2027.pdf"
 
-import { SponsorIcons } from '../assets/images/Sponsor/Icons';
+import { SPONSORS } from './sponsorData';
 
 gsap.registerPlugin(useGSAP);
 
@@ -183,26 +183,3 @@ const Tier = ({ tier, previous }: { tier: typeof TIERS[number]; previous?: strin
         </ul>
     </div>
 )
-
-const SPONSORS = [
-    { tier: "Platinum", logos: [
-        { name: "BASF", image: SponsorIcons.BASF, to: "https://www.basf.com/" },
-    ]},
-    { tier: "Gold", logos: [
-        { name: "Collision Solutions", image: SponsorIcons.CollisionSolutions, to: "https://www.collision-solutions.com" },
-        { name: "Ecotron", image: SponsorIcons.Ecotron, to: "https://ecotron.ai" },
-        { name: "Kenesto", image: SponsorIcons.Kenesto, to: "https://www.kenesto.com" },
-        { name: "SolidWorks", image: SponsorIcons.Solidworks, to: "https://www.solidworks.com" },
-        { name: "Würth", image: SponsorIcons.Wurth, to: "https://wurthtool.com" },
-    ]},
-    { tier: "Silver", logos: [
-        { name: "360 Automotive", image: SponsorIcons.Automotive360, to: "https://www.360autobr.com" },
-        { name: "Acuity Instruments", image: SponsorIcons.Acuity, to: "https://acuityinstruments.com" },
-        { name: "Composite Envisions", image: SponsorIcons.CompositeEnvisions, to: "https://www.compositeenvisions.com" },
-        { name: "ExxonMobil", image: SponsorIcons.Exxon, to: "https://corporate.exxonmobil.com" },
-    ]},
-    { tier: "Bronze", logos: [
-        { name: "Essex Parts", image: SponsorIcons.EssexParts, to: "https://www.essexparts.com" },
-        { name: "Fox Pest Control", image: SponsorIcons.FoxPestControl, to: "https://fox-pest.com/locations/louisiana/baton-rouge/" },
-    ]},
-];

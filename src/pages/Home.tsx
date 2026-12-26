@@ -17,15 +17,7 @@ import Tilt from "../assets/images/Home/Carousel/Tilt.webp"
 import Judge from "../assets/images/Home/Carousel/Judge.webp"
 import Run from "../assets/images/Home/Carousel/Run.webp"
 
-// Sponsors
-import BASF from "../assets/images/Home/Sponsor-Icons/BASF.webp"
-import Ecotron from "../assets/images/Home/Sponsor-Icons/Ecotron.png"
-import Exxon from "../assets/images/Home/Sponsor-Icons/Exxon.webp"
-import Haas from "../assets/images/Home/Sponsor-Icons/Haas.webp"
-import Hoosier from "../assets/images/Home/Sponsor-Icons/Hoosier.webp"
-import Kenesto from "../assets/images/Home/Sponsor-Icons/Kenesto.webp"
-import LSUEngineering from "../assets/images/Home/Sponsor-Icons/LSUEngineering.webp"
-import Solidworks from "../assets/images/Home/Sponsor-Icons/Solidworks.webp"
+import { SPONSORS } from "./sponsorData";
 
 gsap.registerPlugin(useGSAP);
 
@@ -45,7 +37,7 @@ const COMPETITION_STEPS = [
 gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
-	useGSAP(() => {
+	useGSAP((_, contextSafe) => {
 		gsap.from(".home-landing-tagline", {
 			y: 60,
 			opacity: 0,
@@ -63,9 +55,17 @@ const Home = () => {
 				// markers: true
 			}
 		})
-        const logos = gsap.utils.toArray<HTMLElement>('.sponsor-logo');
-
-		horizontalLoop(logos, { speed: 1, paddingRight: 45 });
+		// The loop measures each logo's width, so wait until the images have loaded.
+		const bar = document.querySelector<HTMLElement>('.home-sponsor-bar')!;
+		let left = false; // true once the page is closed, in case that happens before they load
+		const startLoop = contextSafe!(() => {
+			if (left) return;
+			horizontalLoop(gsap.utils.toArray<HTMLElement>('.sponsor-logo'), {
+				speed: 1,
+				paddingRight: parseFloat(getComputedStyle(bar).columnGap),
+			});
+		});
+		Promise.allSettled([...bar.querySelectorAll('img')].map(img => img.decode())).then(startLoop);
 
 		// Parallax: the photo is taller than its frame and drifts slower than the page.
 		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -96,6 +96,7 @@ const Home = () => {
 			}
 		})
 
+		return () => { left = true; };
 	})
 
 	return (
@@ -132,56 +133,19 @@ const Home = () => {
 			<div className="text-8xl text-center !mt-[8vh]">
 				<h2 className="text-[#FFD500]">Powering TigerRacing</h2>
 			</div>
+			{/* Prints any logo in brand yellow: dark parts turn yellow, white parts turn see-through. Used in home.css. */}
+			<svg width="0" height="0" className="absolute" aria-hidden="true">
+				<filter id="yellow-ink" colorInterpolationFilters="sRGB">
+					<feColorMatrix values="0 0 0 0 1  0 0 0 0 0.835  0 0 0 0 0  -0.43 -1.43 -0.14 2 0" />
+				</filter>
+			</svg>
 			<div className='home-sponsor-bar-container'>
 				<div className='home-sponsor-bar'>
-					<div className='sponsor-logo'>
-						<img 
-							src={BASF}
-							alt='BASF'
-						/>
-					</div>
-					<div className='sponsor-logo'>
-						<img 
-							src={Exxon}
-							alt="Exxon"
-						/>
-					</div>
-					<div className='sponsor-logo'>
-						<img 
-							src={Haas}
-							alt="Haas"
-						/>
-					</div>
-					<div className='sponsor-logo'>
-						<img
-							src={Hoosier}
-							alt="Hoosier"
-						/>
-					</div>
-					<div className='sponsor-logo'>
-						<img 
-							src={Kenesto}
-							alt="Kenesto"
-						/>
-					</div>
-					<div className='sponsor-logo'>
-						<img
-							src={LSUEngineering}
-							alt="LSU College of Engineering"
-						/>
-					</div>
-					<div className='sponsor-logo'>
-						<img 
-							src={Ecotron}
-							alt="Ecotron"
-							/>
-					</div>
-					<div className='sponsor-logo'>
-						<img 
-							src={Solidworks}
-							alt="Solidworks"
-						/>
-					</div>
+					{SPONSORS.flatMap(({ logos }) => logos).map(({ name, image }) => (
+						<div key={name} className='sponsor-logo'>
+							<img src={image} alt={name} />
+						</div>
+					))}
 				</div>
 			</div>
 
