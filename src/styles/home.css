@@ -46,28 +46,28 @@
 
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 5rem;
 
     overflow: hidden;
     padding-block: 1rem;
 }
 
-.home-sponsor-bar > *{
-    width: 20vw;
-    height: 15vh;
+/* each logo is only as wide as its artwork, so the gaps between them stay even */
+.home-sponsor-bar > * {
+    flex-shrink: 0;
+}
+
+.home-sponsor-bar img {
+    max-width: 20vw;
+    max-height: 13vh;
+    filter: url(#yellow-ink); /* defined in Home.tsx */
 }
 
 @media (max-width: 475px) {
-    .home-sponsor-bar > *{
-        width: 40vw;
-        height: 15vh;
+    .home-sponsor-bar img {
+        max-width: 40vw;
+        max-height: 10vh;
     }
-}
-
-.home-sponsor-bar > * > * {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
 }
 
 .home-redirect-section {

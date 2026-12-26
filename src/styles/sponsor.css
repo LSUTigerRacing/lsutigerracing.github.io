@@ -271,10 +271,11 @@
     background-color: var(--tier);
 }
 
-/* tiles shrink as the tier goes down */
-.sponsor-list-row          { --tile-min: 9.5rem; --tile-h: 6.5rem; }
-.tier-platinum.sponsor-list-row { --tile-min: 20rem; --tile-h: 11rem; }
-.tier-gold.sponsor-list-row     { --tile-min: 11rem; --tile-h: 8rem; }
+/* tiles (and the logos in them) shrink as the tier goes down */
+.tier-platinum.sponsor-list-row { --tile-min: 20rem;   --tile-h: 13rem; }
+.tier-gold.sponsor-list-row     { --tile-min: 13.5rem; --tile-h: 10rem; }
+.tier-silver.sponsor-list-row   { --tile-min: 11rem;   --tile-h: 7.5rem; }
+.tier-bronze.sponsor-list-row   { --tile-min: 8.5rem;  --tile-h: 5.5rem; }
 
 .sponsor-list-grid {
     display: grid;
@@ -282,7 +283,7 @@
     gap: 1rem;
 }
 
-/* see-through tiles: most logos are white, so a white tile would hide them */
+/* white tiles: use each logo's version for light backgrounds */
 .sponsor-list-tile {
     height: var(--tile-h);
     display: flex; /* flex (not grid) so the img's max-height: 100% resolves */
@@ -291,15 +292,13 @@
     padding: 1.25rem 1.5rem;
 
     border-radius: 16px;
-    background-color: rgb(255 255 255 / 0.06);
-    border: 1px solid rgb(255 255 255 / 0.12);
-    transition: transform 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+    background-color: white;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
 .sponsor-list-tile:hover {
     transform: translateY(-4px);
-    background-color: rgb(255 255 255 / 0.12);
-    border-color: var(--tier);
+    box-shadow: 0 0 0 3px var(--tier);
 }
 
 .sponsor-list-tile img {
@@ -314,7 +313,8 @@
         gap: 1rem;
     }
 
-    .sponsor-list-row,
-    .tier-gold.sponsor-list-row { --tile-min: 9rem; --tile-h: 6rem; }
-    .tier-platinum.sponsor-list-row { --tile-min: 12rem; --tile-h: 8rem; }
+    .tier-platinum.sponsor-list-row { --tile-min: 16rem; --tile-h: 11rem; }
+    .tier-gold.sponsor-list-row     { --tile-min: 12rem; --tile-h: 9rem; }
+    .tier-silver.sponsor-list-row   { --tile-min: 9rem;  --tile-h: 6.5rem; }
+    .tier-bronze.sponsor-list-row   { --tile-min: 8rem;  --tile-h: 5rem; }
 }
